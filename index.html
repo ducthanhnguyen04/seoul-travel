@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Seoul</title>
+    <meta name="description" content="Cẩm nang du lịch Seoul cho người Việt: bốn mùa, điểm đến, lịch sử và ẩm thực.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&family=Playfair+Display:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Bảng màu ngũ phương: chàm, đỏ dancheong, vàng, lục, mực + giấy hanji */
+        :root {
+            --ink: #0e1013;
+            --indigo: #1b2a5c;
+            --red: #c8332b;
+            --gold: #e3a82b;
+            --green: #2f7d5b;
+            --hanji: #eef0ea;
+            --e: cubic-bezier(.22, 1, .36, 1);
+            --r: 14px;
+            --serif: "Noto Serif KR", "Playfair Display", serif;
+            --sans: "Be Vietnam Pro", system-ui, sans-serif
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html.lenis,
+        html.lenis body {
+            height: auto
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important
+        }
+
+        body {
+            font: 400 1rem/1.65 var(--sans);
+            background: var(--hanji);
+            color: var(--ink);
+            overflow-x: hidden
+        }
+
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px
+        }
+
+        a {
+            color: inherit
+        }
+
+        section {
+            position: relative;
+            padding: clamp(4rem, 10vw, 9rem) clamp(1.2rem, 5vw, 5rem)
+        }
+
+        .big {
+            font: 900 clamp(3rem, 13vw, 10rem)/.95 var(--serif);
+            letter-spacing: -.03em;
+            margin-bottom: 2rem;
+            color: var(--indigo)
+        }
+
+        .bgk {
+            position: absolute;
+            font: 900 clamp(10rem, 38vw, 34rem)/1 var(--serif);
+            color: rgba(255, 255, 255, .07);
+            right: -2vw;
+            top: 5%;
+            pointer-events: none;
+            user-select: none
+        }
+
+        #pre {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: var(--ink);
+            display: grid;
+            place-items: center
+        }
+
+        #pre svg {
+            width: min(70vw, 420px)
+        }
+
+        #pre text {
+            font: 900 90px var(--serif);
+            fill: transparent;
+            stroke: var(--gold);
+            stroke-width: 1.5;
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: dr 1.3s var(--e) forwards
+        }
+
+        @keyframes dr {
+            to {
+                stroke-dashoffset: 0;
+                fill: var(--gold)
+            }
+        }
+
+        #wipe {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: var(--red);
+            transform: translateY(100%);
+            pointer-events: none
+        }
+
+        #bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            background: var(--red);
+            transform: scaleX(0);
+            transform-origin: 0 0;
+            z-index: 80
+        }
+
+        #hd {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 70;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem clamp(1.2rem, 5vw, 5rem);
+            color: #fff;
+            transition: transform .6s var(--e), background .4s;
+        }
+
+        #hd.sc {
+            background: rgba(14, 16, 19, .7);
+            backdrop-filter: blur(14px)
+        }
+
+        #hd.hide {
+            transform: translateY(-110%)
+        }
+
+        .logo {
+            font: 900 1.5rem var(--serif);
+            text-decoration: none
+        }
+
+        .logo small {
+            font: 500 .8rem var(--sans);
+            margin-left: .4rem
+        }
+
+        #nav {
+            display: flex;
+            gap: 1.6rem;
+            font-size: .9rem
+        }
+
+        #nav a {
+            text-decoration: none;
+            opacity: .9
+        }
+
+        #nav a:hover {
+            color: var(--gold)
+        }
+
+        #mb {
+            display: none;
+            background: none;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: .4rem 1rem;
+            border-radius: 99px;
+            font: inherit;
+            cursor: pointer
+        }
+
+        .hero {
+            min-height: 100svh;
+            color: #fff;
+            background: var(--ink);
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            padding-bottom: 6rem
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: -8% 0;
+            background: linear-gradient(160deg, var(--indigo), #0e1013 60%, var(--red));
+            will-change: transform
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kb 20s ease-in-out infinite alternate
+        }
+
+        @keyframes kb {
+            to {
+                transform: scale(1.12)
+            }
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(14, 16, 19, .85), transparent 60%)
+        }
+
+        .hero-in {
+            position: relative;
+            z-index: 2;
+            max-width: 70rem
+        }
+
+        .hero h1 {
+            font: 900 clamp(2.8rem, 10vw, 9rem)/1 var(--serif);
+            letter-spacing: -.03em
+        }
+
+        .ln {
+            display: block;
+            overflow: hidden;
+            padding: .05em 0
+        }
+
+        .ln i {
+            display: block;
+            font-style: normal
+        }
+
+        .hero p {
+            margin: 1.5rem 0 2rem;
+            max-width: 30rem;
+            font-size: 1.15rem
+        }
+
+        .cta {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            border: 0;
+            padding: 1rem 2.2rem;
+            border-radius: 99px;
+            font: 700 1rem var(--sans);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .3s
+        }
+
+        .cta:hover {
+            background: #a82620
+        }
+
+        .scr {
+            position: absolute;
+            z-index: 2;
+            right: clamp(1.2rem, 5vw, 5rem);
+            bottom: 2rem;
+            writing-mode: vertical-rl;
+            font-size: .8rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem
+        }
+
+        .scr b {
+            width: 1px;
+            height: 50px;
+            background: #fff;
+            transform-origin: top;
+            animation: sc 1.8s var(--e) infinite
+        }
+
+        @keyframes sc {
+            0% {
+                transform: scaleY(0)
+            }
+
+            60% {
+                transform: scaleY(1)
+            }
+
+            100% {
+                transform: scaleY(1);
+                opacity: 0
+            }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            background: var(--indigo);
+            color: #fff
+        }
+
+        .stats strong {
+            font: 900 clamp(2.6rem, 6vw, 4.5rem)/1 var(--serif);
+            color: var(--gold);
+            display: block
+        }
+
+        .stats div {
+            border-top: 1px solid rgba(255, 255, 255, .3);
+            padding-top: 1rem
+        }
+
+        .seasons {
+            padding: 0;
+            overflow: hidden;
+            background: #f3c9d1;
+            transition: background .8s var(--e)
+        }
+
+        #fx {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none
+        }
+
+        .track {
+            display: flex;
+            width: 400vw;
+            height: 100svh
+        }
+
+        .se {
+            width: 100vw;
+            height: 100%;
+            flex: none;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: clamp(1rem, 4vw, 4rem);
+            padding: 5rem clamp(1.2rem, 5vw, 5rem) 3rem
+        }
+
+        .ph {
+            height: 78%;
+            border-radius: var(--r);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--indigo), var(--green));
+            clip-path: inset(0 0 0 0 round var(--r))
+        }
+
+        .ph img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .tx h2 {
+            font: 900 clamp(5rem, 16vw, 13rem)/.9 var(--serif);
+            color: var(--ink);
+            mix-blend-mode: multiply
+        }
+
+        .tx p {
+            max-width: 26rem;
+            margin-top: 1rem
+        }
+
+        .dest {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .dest .big {
+            color: #fff
+        }
+
+        .flt,
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-bottom: 2rem
+        }
+
+        .flt button,
+        .tabs button {
+            background: none;
+            border: 1px solid currentColor;
+            color: inherit;
+            padding: .5rem 1.2rem;
+            border-radius: 99px;
+            font: inherit;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .flt .on,
+        .tabs .on {
+            background: var(--gold);
+            color: var(--ink);
+            border-color: var(--gold)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: 1.2rem
+        }
+
+        .card {
+            position: relative;
+            aspect-ratio: 4/5;
+            border-radius: var(--r);
+            overflow: hidden;
+            cursor: pointer;
+            border: 0;
+            color: #fff;
+            text-align: left;
+            padding: 0;
+            background: var(--g)
+        }
+
+        .card:nth-child(3n+2) {
+            margin-top: 2rem
+        }
+
+        .card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s var(--e)
+        }
+
+        .card:hover img {
+            transform: scale(1.08)
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .8), transparent 60%)
+        }
+
+        .card div {
+            position: absolute;
+            z-index: 2;
+            inset: auto 1.2rem 1.2rem
+        }
+
+        .card h3 {
+            font: 900 2rem var(--serif)
+        }
+
+        .card p {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: .6s var(--e);
+            font-size: .9rem
+        }
+
+        .card:hover p,
+        .card:focus-visible p {
+            max-height: 6rem;
+            opacity: 1
+        }
+
+        #modal {
+            position: fixed;
+            inset: 0;
+            z-index: 75;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 0, 0, .6);
+            padding: 1rem
+        }
+
+        #modal[hidden] {
+            display: none
+        }
+
+        .mbox {
+            position: relative;
+            background: var(--hanji);
+            width: min(900px, 100%);
+            max-height: 90svh;
+            overflow: auto;
+            border-radius: var(--r);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transform-origin: 0 0
+        }
+
+        .mimg {
+            background: var(--g) center/cover;
+            min-height: 260px
+        }
+
+        .mbody {
+            padding: 2rem
+        }
+
+        .mbody h3 {
+            font: 900 2.4rem var(--serif);
+            color: var(--indigo)
+        }
+
+        .mbody dt {
+            font-weight: 700;
+            margin-top: 1rem;
+            color: var(--red)
+        }
+
+        #mx {
+            position: absolute;
+            top: .6rem;
+            right: .8rem;
+            z-index: 2;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 0;
+            background: #fff;
+            font-size: 1.6rem;
+            cursor: pointer
+        }
+
+        .food {
+            background: var(--green);
+            color: #fff;
+            overflow: hidden
+        }
+
+        .food .big {
+            color: #fff
+        }
+
+        .hint {
+            margin-bottom: 1.5rem
+        }
+
+        .car {
+            cursor: grab;
+            touch-action: pan-y
+        }
+
+        .rail {
+            display: flex;
+            gap: 1.2rem;
+            width: max-content;
+            will-change: transform
+        }
+
+        .dish {
+            width: min(78vw, 300px);
+            background: var(--hanji);
+            color: var(--ink);
+            border-radius: var(--r);
+            padding: 1.6rem;
+            transform-style: preserve-3d;
+            transition: transform .3s;
+            user-select: none
+        }
+
+        .dish b {
+            font: 900 3rem/1 var(--serif);
+            color: var(--red);
+            display: block
+        }
+
+        .dish h3 {
+            margin: .6rem 0 .3rem
+        }
+
+        .dish span {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 700
+        }
+
+        .form {
+            background: var(--hanji)
+        }
+
+        form {
+            max-width: 36rem
+        }
+
+        .fl {
+            position: relative;
+            margin-bottom: 1.6rem
+        }
+
+        .fl input,
+        .fl textarea {
+            width: 100%;
+            border: 0;
+            border-bottom: 2px solid var(--ink);
+            background: transparent;
+            padding: 1.4rem 0 .4rem;
+            font: inherit;
+            border-radius: 0
+        }
+
+        .fl label {
+            position: absolute;
+            left: 0;
+            top: 1.2rem;
+            transition: .4s var(--e);
+            pointer-events: none;
+            color: #444
+        }
+
+        .fl input:focus+label,
+        .fl input:not(:placeholder-shown)+label,
+        .fl textarea:focus+label,
+        .fl textarea:not(:placeholder-shown)+label {
+            transform: translateY(-1.1rem) scale(.8);
+            transform-origin: 0 0
+        }
+
+        .fl em {
+            display: block;
+            color: #b3261e;
+            font-size: .85rem;
+            font-style: normal;
+            min-height: 1.2rem
+        }
+
+        .fl.bad input,
+        .fl.bad textarea {
+            border-color: #b3261e
+        }
+
+        .fl.good input,
+        .fl.good textarea {
+            border-color: var(--green)
+        }
+
+        #ok {
+            width: 70px;
+            margin-top: 1.5rem;
+            display: none
+        }
+
+        #ok circle,
+        #ok path {
+            fill: none;
+            stroke: var(--green);
+            stroke-width: 3;
+            stroke-dasharray: 160;
+            stroke-dashoffset: 160
+        }
+
+        #ok.show circle,
+        #ok.show path {
+            animation: dr2 .9s var(--e) forwards
+        }
+
+        #ok.show path {
+            animation-delay: .4s
+        }
+
+        @keyframes dr2 {
+            to {
+                stroke-dashoffset: 0
+            }
+        }
+
+        footer {
+            position: relative;
+            overflow: hidden;
+            background: var(--ink);
+            color: #fff;
+            padding: 12rem clamp(1.2rem, 5vw, 5rem) 3rem;
+            min-height: 60svh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem
+        }
+
+        footer .bgk {
+            top: -5%;
+            right: auto;
+            left: -2vw
+        }
+
+        #up {
+            position: relative;
+            z-index: 2;
+            width: 56px;
+            height: 56px;
+            border: 0;
+            background: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.3rem
+        }
+
+        #up svg {
+            position: absolute;
+            inset: 0;
+            transform: rotate(-90deg)
+        }
+
+        #up circle {
+            fill: none;
+            stroke: rgba(255, 255, 255, .3);
+            stroke-width: 2
+        }
+
+        #up #upc {
+            stroke: var(--gold);
+            stroke-dasharray: 132;
+            stroke-dashoffset: 132
+        }
+
+        #dot,
+        #ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 95;
+            pointer-events: none;
+            display: none;
+            border-radius: 50%
+        }
+
+        #dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            margin: -4px
+        }
+
+        #ring {
+            width: 40px;
+            height: 40px;
+            margin: -20px;
+            border: 1px solid var(--gold);
+            place-items: center;
+            font-size: 0;
+            color: var(--ink);
+            transition: width .4s var(--e), height .4s var(--e), margin .4s var(--e), background .3s
+        }
+
+        #ring.v {
+            width: 84px;
+            height: 84px;
+            margin: -42px;
+            background: var(--gold);
+            font-size: .9rem;
+            font-weight: 700
+        }
+
+        @media(hover:hover) and (pointer:fine) {
+            body.cur {
+                cursor: none
+            }
+
+            body.cur a,
+            body.cur button,
+            body.cur summary {
+                cursor: none
+            }
+
+            body.cur #dot,
+            body.cur #ring {
+                display: grid
+            }
+        }
+
+        @media(max-width:800px) {
+            #mb {
+                display: block;
+                position: relative;
+                z-index: 3
+            }
+
+            #nav {
+                position: fixed;
+                inset: 0;
+                background: var(--ink);
+                flex-direction: column;
+                justify-content: center;
+                padding: 2rem;
+                font: 900 2.2rem var(--serif);
+                clip-path: circle(0 at 100% 0);
+                transition: clip-path .8s var(--e)
+            }
+
+            #nav.open {
+                clip-path: circle(150% at 100% 0)
+            }
+
+            #nav a {
+                opacity: 0;
+                transform: translateX(40px);
+                transition: .6s var(--e)
+            }
+
+            #nav.open a {
+                opacity: 1;
+                transform: none
+            }
+
+            .se {
+                grid-template-columns: 1fr;
+                padding-top: 5rem
+            }
+
+            .ph {
+                height: 42svh
+            }
+
+            .tx h2 {
+                font-size: 5rem
+            }
+
+            .bw,
+            .mbox {
+                grid-template-columns: 1fr
+            }
+
+            .card:nth-child(3n+2) {
+                margin-top: 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important
+            }
+
+            #pre {
+                display: none
+            }
+
+            .track {
+                flex-direction: column;
+                width: 100%;
+                height: auto
+            }
+
+            .se {
+                width: 100%;
+                height: auto;
+                min-height: 100svh
+            }
+
+            #fx {
+                display: none
+            }
+        }
+
+        html[lang="zh-Hant"] {
+            --serif: "Noto Serif TC", "Noto Serif KR", serif;
+            --sans: "Noto Sans TC", "Be Vietnam Pro", sans-serif
+        }
+
+        #lang {
+            display: flex;
+            gap: .25rem;
+            margin-left: 1rem
+        }
+
+        #lang button {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, .55);
+            color: #fff;
+            min-width: 40px;
+            height: 34px;
+            border-radius: 99px;
+            font: 700 .75rem var(--sans);
+            cursor: pointer
+        }
+
+        #lang button[aria-pressed=true] {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink)
+        }
+
+        #nav {
+            gap: clamp(.8rem, 1.6vw, 1.6rem)
+        }
+
+        @media(max-width:800px) {
+            #lang {
+                margin-left: auto;
+                margin-right: .6rem;
+                position: relative;
+                z-index: 3
+            }
+        }
+
+
+        .his {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: clamp(2rem, 6vw, 6rem);
+            overflow: clip;
+            background: var(--hanji)
+        }
+
+        .his .bgk {
+            color: rgba(27, 42, 92, .07);
+            top: 2%;
+            right: -2vw
+        }
+
+        .his .hl {
+            position: sticky;
+            top: 6rem;
+            align-self: start
+        }
+
+        .his .big {
+            font-size: clamp(2.6rem, 7vw, 6rem)
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            max-width: 30rem
+        }
+
+        .tip {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--ink);
+            font-size: .9rem;
+            max-width: 30rem
+        }
+
+        .era {
+            list-style: none;
+            border-left: 1px solid var(--ink);
+            position: relative;
+            z-index: 1
+        }
+
+        .era li {
+            padding: 0 0 2.4rem 1.6rem
+        }
+
+        .era b {
+            display: block;
+            font: 900 clamp(1.8rem, 4vw, 3rem)/1 var(--serif);
+            color: var(--red)
+        }
+
+        .era p {
+            max-width: 34rem;
+            margin-top: .4rem
+        }
+
+        @media(max-width:800px) {
+            .his {
+                grid-template-columns: 1fr
+            }
+
+            .his .hl {
+                position: static
+            }
+        }
+
+        .pst {
+            background: var(--hanji)
+        }
+
+        .pp {
+            position: relative;
+            aspect-ratio: 16/9;
+            border-radius: var(--r);
+            overflow: hidden;
+            background: var(--g);
+            color: #fff
+        }
+
+        .pp img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s var(--e)
+        }
+
+        .pp:hover img {
+            transform: scale(1.06)
+        }
+
+        .pp::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .75), transparent 55%)
+        }
+
+        .pp::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(255, 255, 255, .6);
+            border-radius: calc(var(--r) - 4px);
+            z-index: 2;
+            pointer-events: none
+        }
+
+        .pk {
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            left: 2rem;
+            transform: translateY(-50%);
+            font: 900 clamp(7rem, 24vw, 20rem)/1 var(--serif);
+            opacity: .9
+        }
+
+        .pp figcaption {
+            position: absolute;
+            z-index: 3;
+            inset: auto 1.6rem 1.8rem
+        }
+
+        .pp h3 {
+            font: 900 clamp(1.8rem, 4vw, 3rem)/1.1 var(--serif)
+        }
+
+        .pp small {
+            display: block;
+            margin-top: .4rem
+        }
+
+        .vid {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .vid .big {
+            color: #fff
+        }
+
+        .vbox {
+            position: relative;
+            aspect-ratio: 16/9;
+            border-radius: var(--r);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--indigo), var(--red))
+        }
+
+        .vbox video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .vfall {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font: 900 clamp(6rem, 20vw, 16rem)/1 var(--serif);
+            color: rgba(255, 255, 255, .15)
+        }
+
+        .vctl {
+            position: absolute;
+            right: 1rem;
+            bottom: 1rem;
+            display: flex;
+            gap: .5rem;
+            z-index: 2
+        }
+
+        .vctl[hidden] {
+            display: none
+        }
+
+        .vctl button {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .7);
+            background: rgba(14, 16, 19, .55);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer
+        }
+
+        @media(max-width:800px) {
+            .pp {
+                aspect-ratio: 4/3
+            }
+        }
+
+        @media(max-width:800px) {
+            .vbox {
+                aspect-ratio: 4/5
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="pre" aria-hidden="true"><svg viewBox="0 0 400 120"><text x="200" y="95"
+                text-anchor="middle">서울</text></svg></div>
+    <div id="wipe" aria-hidden="true"></div>
+    <div id="bar"></div>
+    <div id="dot"></div>
+    <div id="ring"><span>Xem</span></div>
+    <header id="hd"><a href="#top" class="logo">서울</a>
+        <div id="lang" role="group" aria-label="Ngôn ngữ"><button data-l="vi">VI</button><button
+                data-l="en">EN</button><button data-l="zh" lang="zh-Hant">繁</button></div>
+        <button id="mb" aria-label="Mở menu" aria-expanded="false">Menu</button>
+        <nav id="nav"><a href="#mua">Bốn mùa</a><a href="#diem-den">Điểm đến</a><a href="#lich-su">Lịch sử</a><a
+                href="#am-thuc">Ẩm thực</a><a href="#poster">Poster</a><a href="#video">Video</a><a href="#tu-van">Tư
+                vấn</a></nav>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-bg"><img src="images/seoul.png" alt="Cung điện Gyeongbokgung buổi sớm giữa núi Bugaksan"
+                    onerror="this.remove()"></div>
+            <span class="bgk" aria-hidden="true">서울</span>
+            <div class="hero-in">
+                <h1 aria-label="Seoul, bốn mùa bốn câu chuyện"><span class="ln"><i>Seoul,</i></span><span
+                        class="ln"><i>bốn mùa</i></span><span class="ln"><i>bốn câu chuyện</i></span></h1>
+                <p>Cẩm nang cho người Việt: bay mấy tiếng, đi mùa nào, tiêu bao nhiêu.</p>
+                <a href="#diem-den" class="cta mag">Chọn điểm đến</a>
+            </div>
+            <div class="scr" aria-hidden="true"><b></b>Cuộn xuống</div>
+        </section>
+
+        <section class="stats">
+            <div><strong data-n="6" data-s="">0</strong><span>điểm đến trong cẩm nang này</span></div>
+            <div><strong data-n="-5" data-s="°C">0</strong><span>đến 30°C: biên độ nhiệt từ đông sang hè</span></div>
+            <div><strong data-n="28000" data-s="₩">0</strong><span>chi phí trung bình mỗi ngày (khoảng 520.000 ₫)</span>
+            </div>
+            <div><strong data-n="4" data-s="h">0</strong><span>bay thẳng từ Hà Nội, khoảng 4h30; từ TP.HCM khoảng
+                    5h30</span></div>
+        </section>
+
+        <section id="mua" class="seasons"><canvas id="fx" aria-hidden="true"></canvas>
+            <div class="track">
+                <article class="se" data-c="#f3c9d1">
+                    <div class="ph"><img src="images/xuan.jpg" alt="Hoa anh đào nở bên đường" loading="lazy"
+                            onerror="this.remove()"></div>
+                    <div class="tx">
+                        <h2>Xuân</h2>
+                        <p>Cuối tháng 3 đến giữa tháng 4: anh đào nở từ Jeju lên Seoul chỉ trong khoảng 10 ngày. Nhiệt
+                            độ 8–18°C, mang áo khoác mỏng.</p>
+                    </div>
+                </article>
+                <article class="se" data-c="#7fc3d9">
+                    <div class="ph"><img src="images/ha.jpg" alt="Bờ biển Haeundae mùa hè" loading="lazy"
+                            onerror="this.remove()"></div>
+                    <div class="tx">
+                        <h2>Hạ</h2>
+                        <p>Tháng 6–8: nóng ẩm 25–32°C, mưa mùa cuối tháng 6 đến tháng 7. Hợp đi biển Busan, đảo Jeju.
+                            Giá vé và phòng cao nhất.</p>
+                    </div>
+                </article>
+                <article class="se" data-c="#e08a3c">
+                    <div class="ph"><img src="images/thu.jpg" alt="Lá phong đỏ ở núi Seorak" loading="lazy"
+                            onerror="this.remove()"></div>
+                    <div class="tx">
+                        <h2>Thu</h2>
+                        <p>Cuối tháng 10 đến đầu tháng 11: lá phong đỏ rực ở Seorak, Naejangsan. 10–20°C, trời khô, đây
+                            là mùa đẹp và dễ chịu nhất.</p>
+                    </div>
+                </article>
+                <article class="se" data-c="#9fb4d6">
+                    <div class="ph"><img src="images/dong.jpg" alt="Tuyết phủ làng cổ Jeonju" loading="lazy"
+                            onerror="this.remove()"></div>
+                    <div class="tx">
+                        <h2>Đông</h2>
+                        <p>Tháng 12–2: -8 đến 3°C. Trượt tuyết ở Pyeongchang, suối nước nóng, lẩu nóng. Mang áo giữ
+                            nhiệt, găng tay, miếng dán giữ ấm.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="diem-den" class="dest">
+            <h2 class="big">Điểm đến</h2>
+            <div class="flt" role="group" aria-label="Lọc theo vùng"><button class="on" data-f="all">Tất
+                    cả</button><button data-f="Thủ đô">Thủ đô</button><button data-f="Duyên hải">Duyên
+                    hải</button><button data-f="Miền núi">Miền núi</button><button data-f="Cổ đô">Cổ đô</button></div>
+            <div class="grid" id="grid"></div>
+        </section>
+        <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
+            <div class="mbox"><button id="mx" aria-label="Đóng">×</button>
+                <div class="mimg"></div>
+                <div class="mbody">
+                    <h3 id="mt"></h3>
+                    <p id="md"></p>
+                    <dl>
+                        <dt>Nên ở</dt>
+                        <dd id="ms"></dd>
+                        <dt>Điểm nên đến</dt>
+                        <dd id="mp"></dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <section id="lich-su" class="his"><span class="bgk" aria-hidden="true">서울</span>
+            <div class="hl">
+                <h2 class="big">Lịch sử Seoul</h2>
+                <p class="lead">Hơn 2.000 năm tuổi, Seoul từng là kinh đô của Baekje và Joseon, đi qua thời thuộc địa và
+                    chiến tranh để thành đô thị hơn 9 triệu dân.</p>
+                <p class="tip">Muốn nhìn tận mắt: Gyeongbokgung, tường thành Hanyangdoseong (đoạn Naksan), Bảo tàng Lịch
+                    sử Seoul.</p>
+            </div>
+            <ol class="era">
+                <li><b>18 TCN</b>
+                    <p>Theo sử cũ, vương quốc Baekje đặt kinh đô Wiryeseong bên sông Hàn. Di tích thành đất Pungnap và
+                        Mongchon vẫn còn ở Seoul.</p>
+                </li>
+                <li><b>475–553</b>
+                    <p>Vùng sông Hàn đổi chủ giữa các vương quốc: Goguryeo chiếm năm 475, rồi Silla chiếm năm 553.</p>
+                </li>
+                <li><b>1394</b>
+                    <p>Vua Taejo dời đô về Hanyang năm 1394. Cung Gyeongbokgung hoàn thành năm 1395, tường thành dài
+                        khoảng 18 km được dựng quanh kinh thành.</p>
+                </li>
+                <li><b>1910–1945</b>
+                    <p>Dưới thời Nhật cai trị, thành phố bị gọi là Gyeongseong. Sau 1945, tên Seoul (nghĩa là kinh đô)
+                        được dùng chính thức từ năm 1946.</p>
+                </li>
+                <li><b>1950–1953</b>
+                    <p>Chiến tranh Triều Tiên: Seoul đổi chủ nhiều lần và hư hại nặng.</p>
+                </li>
+                <li><b>1960–nay</b>
+                    <p>Kỳ tích sông Hàn đưa Seoul lên hàng đô thị lớn của châu Á: chủ nhà Olympic 1988, đồng chủ nhà
+                        World Cup 2002. Vùng đô thị nay có hơn 25 triệu dân.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="am-thuc" class="food">
+            <h2 class="big">Ẩm thực</h2>
+            <p class="hint">Kéo để xem thêm. Giá tham khảo tại quán bình dân.</p>
+            <div class="car" id="car">
+                <div class="rail" id="rail"></div>
+            </div>
+        </section>
+
+
+
+
+        <section id="poster" class="pst">
+            <h2 class="big">Poster</h2>
+            <p class="hint">Một tấm poster để bắt đầu lên kế hoạch.</p>
+            <figure class="pp" style="--g:linear-gradient(120deg,#1b2a5c,#0e1013 70%)"><img src="images/poster.png"
+                    alt="Poster đêm Seoul với Namsan Tower" loading="lazy" onerror="this.remove()"><span class="pk" <!--
+                    aria-hidden="true"></span>
+
+            </figure>
+        </section>
+        <!-- Poster: thay images/poster.jpg (ngang, tỉ lệ 16:9). Video: đặt video/hanquoc.mp4 (15–30 giây, dưới 10 MB), ảnh bìa images/video-poster.jpg -->
+        <section id="video" class="vid">
+            <h2 class="big">Video</h2>
+            <p class="hint">Một đoạn ngắn để cảm nhận nhịp sống Seoul.</p>
+            <div class="vbox" id="vbox">
+                <div class="vfall" aria-hidden="true">영상</div>
+                <video id="vid" muted loop playsinline preload="metadata" poster="images/video-poster.jpg"
+                    aria-label="Video ngắn giới thiệu Seoul">
+                    <source src="video/hanquoc.mp4" type="video/mp4">
+                </video>
+                <div class="vctl"><button id="vp" type="button" aria-label="Phát hoặc dừng video">▶</button><button
+                        id="vm" type="button" aria-label="Bật hoặc tắt tiếng" aria-pressed="false">🔇</button></div>
+            </div>
+        </section>
+
+        <section id="tu-van" class="form">
+            <h2 class="big">Nhận tư vấn</h2>
+            <form id="fm" novalidate>
+                <div class="fl"><input id="n" required placeholder=" " autocomplete="name"><label for="n">Họ và
+                        tên</label><em></em></div>
+                <div class="fl"><input id="e" type="email" required placeholder=" " autocomplete="email"><label
+                        for="e">Email</label><em></em></div>
+                <div class="fl"><input id="t" type="tel" required placeholder=" " autocomplete="tel"><label for="t">Số
+                        điện thoại</label><em></em></div>
+                <div class="fl"><textarea id="m" required minlength="10" placeholder=" " rows="3"></textarea><label
+                        for="m">Bạn muốn đi khi nào, mấy người?</label><em></em></div>
+                <button class="cta mag" type="submit">Gửi yêu cầu</button>
+                <svg id="ok" viewBox="0 0 52 52" aria-hidden="true">
+                    <circle cx="26" cy="26" r="24" />
+                    <path d="M14 27l8 8 16-17" />
+                </svg>
+                <p id="okt" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer><span class="bgk" aria-hidden="true">서울</span>
+        <p>© 2026 Seoul – Hành trình. Giá và quy định có thể thay đổi, hãy kiểm tra trước chuyến đi.</p>
+        <button id="up" aria-label="Lên đầu trang"><svg viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="21" />
+                <circle id="upc" cx="24" cy="24" r="21" />
+            </svg><span>↑</span></button>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script>
+        /* Seoul – Hành trình | script.js */
+        const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+        const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        const EASE = 'expo.out', fmt = n => Math.round(n).toLocaleString('vi-VN');
+        gsap.registerPlugin(ScrollTrigger);
+        /* ---------- i18n: khóa là câu tiếng Việt gốc; mỗi dòng: vi|en|zh-Hant ---------- */
+        const L = {}; `Bốn mùa|Seasons|四季
+Điểm đến|Destinations|目的地
+Ẩm thực|Food|美食
+Lịch sử|History|歷史
+Poster|Poster|海報
+Video|Video|影片
+Tư vấn|Contact|諮詢
+Hành trình|Journey|旅程
+Seoul,|Seoul,|首爾,
+bốn mùa|four seasons|四季
+bốn câu chuyện|four stories|四個故事
+Seoul, bốn mùa bốn câu chuyện|Seoul, four seasons, four stories|首爾,四季,四個故事
+Cẩm nang cho người Việt: bay mấy tiếng, đi mùa nào, tiêu bao nhiêu.|A guide for Vietnamese travellers: flight time, best season, how much to spend.|給越南旅客的指南:飛多久、哪個季節去、要花多少錢。
+Chọn điểm đến|Pick a destination|選擇目的地
+Cuộn xuống|Scroll|向下捲動
+điểm đến trong cẩm nang này|destinations in this guide|本指南收錄的目的地
+đến 30°C: biên độ nhiệt từ đông sang hè|to 30°C: the range from winter to summer|至 30°C:冬夏之間的溫差
+chi phí trung bình mỗi ngày (khoảng 520.000 ₫)|average cost per day (about 520,000 ₫)|平均每日花費(約 520,000 越南盾)
+bay thẳng từ Hà Nội, khoảng 4h30; từ TP.HCM khoảng 5h30|direct flight from Hanoi about 4h30; from Ho Chi Minh City about 5h30|從河內直飛約 4 小時 30 分;從胡志明市約 5 小時 30 分
+Xuân|Spring|春
+Hạ|Summer|夏
+Thu|Autumn|秋
+Đông|Winter|冬
+Cuối tháng 3 đến giữa tháng 4: anh đào nở từ Jeju lên Seoul chỉ trong khoảng 10 ngày. Nhiệt độ 8–18°C, mang áo khoác mỏng.|Late March to mid-April: cherry blossoms move from Jeju up to Seoul in about 10 days. 8–18°C, bring a light jacket.|3 月底至 4 月中:櫻花約 10 天內從濟州開到首爾。氣溫 8–18°C,帶薄外套。
+Tháng 6–8: nóng ẩm 25–32°C, mưa mùa cuối tháng 6 đến tháng 7. Hợp đi biển Busan, đảo Jeju. Giá vé và phòng cao nhất.|June–August: hot and humid, 25–32°C, rainy season from late June to July. Good for Busan beaches and Jeju. Highest prices for flights and rooms.|6–8 月:濕熱 25–32°C,梅雨季為 6 月底至 7 月。適合去釜山海邊與濟州島。機票與住宿最貴。
+Cuối tháng 10 đến đầu tháng 11: lá phong đỏ rực ở Seorak, Naejangsan. 10–20°C, trời khô, đây là mùa đẹp và dễ chịu nhất.|Late October to early November: red maple leaves at Seorak and Naejangsan. 10–20°C and dry, the most beautiful and comfortable season.|10 月底至 11 月初:雪嶽山、內藏山楓葉火紅。氣溫 10–20°C、天氣乾爽,是最美也最舒適的季節。
+Tháng 12–2: -8 đến 3°C. Trượt tuyết ở Pyeongchang, suối nước nóng, lẩu nóng. Mang áo giữ nhiệt, găng tay, miếng dán giữ ấm.|December–February: -8 to 3°C. Skiing in Pyeongchang, hot springs, hot pots. Bring thermal wear, gloves and heat packs.|12–2 月:-8 至 3°C。可到平昌滑雪、泡溫泉、吃火鍋。帶發熱衣、手套與暖暖包。
+Tất cả|All|全部
+Thủ đô|Capital|首都
+Duyên hải|Coast|沿海
+Miền núi|Mountains|山區
+Cổ đô|Old capital|古都
+Nên ở|Stay|建議停留
+Điểm nên đến|Must-see|必訪景點
+Lịch sử Seoul|History of Seoul|首爾的歷史
+Hơn 2.000 năm tuổi, Seoul từng là kinh đô của Baekje và Joseon, đi qua thời thuộc địa và chiến tranh để thành đô thị hơn 9 triệu dân.|More than 2,000 years old, Seoul has been capital of Baekje and Joseon, and came through colonial rule and war to become a city of over 9 million.|首爾已有兩千多年歷史,曾是百濟與朝鮮的都城,歷經殖民統治與戰爭,如今是人口逾 900 萬的大都會。
+18 TCN|18 BCE|前 18 年
+Theo sử cũ, vương quốc Baekje đặt kinh đô Wiryeseong bên sông Hàn. Di tích thành đất Pungnap và Mongchon vẫn còn ở Seoul.|According to old chronicles, the Baekje kingdom set its capital Wiryeseong beside the Han River. The earthen fortresses of Pungnap and Mongchon still survive in Seoul.|依古代史書記載,百濟王國在漢江畔建都慰禮城。風納土城與夢村土城的遺址至今仍在首爾。
+Vùng sông Hàn đổi chủ giữa các vương quốc: Goguryeo chiếm năm 475, rồi Silla chiếm năm 553.|The Han River region changed hands between kingdoms: Goguryeo took it in 475, then Silla in 553.|漢江流域在各王國間易主:高句麗於 475 年佔領,新羅於 553 年接手。
+Vua Taejo dời đô về Hanyang năm 1394. Cung Gyeongbokgung hoàn thành năm 1395, tường thành dài khoảng 18 km được dựng quanh kinh thành.|King Taejo moved the capital to Hanyang in 1394. Gyeongbokgung was completed in 1395, and a city wall about 18 km long was built around the capital.|太祖於 1394 年遷都漢陽。景福宮於 1395 年落成,並在都城周圍興建長約 18 公里的城牆。
+Dưới thời Nhật cai trị, thành phố bị gọi là Gyeongseong. Sau 1945, tên Seoul (nghĩa là kinh đô) được dùng chính thức từ năm 1946.|Under Japanese rule the city was called Gyeongseong. After 1945, the name Seoul (meaning capital) became official in 1946.|日本統治時期,這座城市被稱為京城。1945 年後,「首爾」(意為首都)於 1946 年成為正式名稱。
+Chiến tranh Triều Tiên: Seoul đổi chủ nhiều lần và hư hại nặng.|Korean War: Seoul changed hands several times and was badly damaged.|韓戰期間,首爾幾度易手,受到嚴重破壞。
+1960–nay|1960–present|1960 年至今
+Kỳ tích sông Hàn đưa Seoul lên hàng đô thị lớn của châu Á: chủ nhà Olympic 1988, đồng chủ nhà World Cup 2002. Vùng đô thị nay có hơn 25 triệu dân.|The Miracle on the Han River made Seoul one of Asia's major cities: host of the 1988 Olympics and co-host of the 2002 World Cup. The metro area now has over 25 million people.|漢江奇蹟讓首爾躍升為亞洲大都會:主辦 1988 年奧運,並與日本共同主辦 2002 年世界盃。首都圈人口如今超過 2,500 萬。
+Muốn nhìn tận mắt: Gyeongbokgung, tường thành Hanyangdoseong (đoạn Naksan), Bảo tàng Lịch sử Seoul.|To see it yourself: Gyeongbokgung, the Hanyangdoseong city wall (Naksan section), Seoul Museum of History.|想親眼看看:景福宮、漢陽都城城牆(駱山段)、首爾歷史博物館。
+Xem|View|查看
+Cảnh|Scenery of|風景:
+Seoul|Seoul|首爾
+Busan|Busan|釜山
+Jeju|Jeju|濟州
+Gyeongju|Gyeongju|慶州
+Seorak|Seorak|雪嶽山
+Jeonju|Jeonju|全州
+Cung điện cổ cạnh tháp kính. Metro phủ khắp nơi.|Old palaces beside glass towers. Metro goes everywhere.|古宮緊鄰玻璃大樓,地鐵四通八達。
+Thành phố cảng, biển Haeundae và làng Gamcheon nhiều màu.|A port city with Haeundae beach and colourful Gamcheon village.|港口城市,有海雲台海灘與色彩繽紛的甘川洞文化村。
+Đảo núi lửa, đường bờ biển, vườn quýt.|Volcanic island, coastal roads, tangerine orchards.|火山島、海岸公路與橘子園。
+Cố đô Silla ngàn năm, lăng mộ xanh cỏ, đền Bulguksa.|Thousand-year Silla capital, grassy royal tombs, Bulguksa temple.|千年新羅古都,青草覆蓋的古墳與佛國寺。
+Vườn quốc gia đá granit, lá đỏ thu và tuyết đông.|Granite national park with red autumn leaves and winter snow.|花崗岩國家公園,秋有紅葉、冬有白雪。
+Làng hanok và quê hương của cơm trộn bibimbap.|Hanok village and the home of bibimbap.|韓屋村,也是拌飯的故鄉。
+3–4 đêm|3–4 nights|3–4 晚
+2–3 đêm|2–3 nights|2–3 晚
+3 đêm|3 nights|3 晚
+1–2 đêm|1–2 nights|1–2 晚
+1 đêm|1 night|1 晚
+Gyeongbokgung, Bukchon, Myeongdong, chợ Gwangjang, sông Hàn|Gyeongbokgung, Bukchon, Myeongdong, Gwangjang Market, Han River|景福宮、北村、明洞、廣藏市場、漢江
+Gamcheon, Haeundae, chợ cá Jagalchi, đền Haedong Yonggungsa. KTX Seoul–Busan khoảng 2h30|Gamcheon, Haeundae, Jagalchi fish market, Haedong Yonggungsa temple. KTX Seoul–Busan takes about 2h30|甘川洞、海雲台、札嘎其魚市場、海東龍宮寺。首爾至釜山搭 KTX 約 2 小時 30 分
+Hallasan, Seongsan Ilchulbong, thác Cheonjeyeon. Nên thuê xe. Bay Seoul–Jeju khoảng 1h10|Hallasan, Seongsan Ilchulbong, Cheonjeyeon Falls. Renting a car is best. Seoul–Jeju flight about 1h10|漢拏山、城山日出峰、天帝淵瀑布。建議租車。首爾飛濟州約 1 小時 10 分
+Bulguksa, Daereungwon, Donggung Palace buổi tối. Đi xe đạp rất hợp|Bulguksa, Daereungwon, Donggung Palace at night. Great by bicycle|佛國寺、大陵苑、夜晚的東宮。很適合騎單車
+Cáp treo Gwongeumseong, đỉnh Ulsanbawi, làng Sokcho. Từ Seoul đi xe buýt khoảng 2h30|Gwongeumseong cable car, Ulsanbawi peak, Sokcho town. About 2h30 by bus from Seoul|權金城纜車、蔚山岩、束草。從首爾搭巴士約 2 小時 30 分
+Hanok Village, chợ đêm Nambu, ngủ homestay hanok. Từ Seoul khoảng 2h bằng tàu KTX|Hanok Village, Nambu night market, stay in a hanok guesthouse. About 2h from Seoul by KTX|韓屋村、南部夜市,住韓屋民宿。從首爾搭 KTX 約 2 小時
+Kéo để xem thêm. Giá tham khảo tại quán bình dân.|Drag to see more. Prices are typical for casual eateries.|拖曳查看更多。價格為一般平價餐廳的參考價。
+người|person|人
+Lẩu kimchi cay chua, ăn với cơm trắng.|Spicy-sour kimchi stew, eaten with white rice.|酸辣泡菜鍋,配白飯吃。
+Cơm trộn rau, trứng, gochujang. Bản Jeonju nổi tiếng nhất.|Rice mixed with vegetables, egg and gochujang. The Jeonju version is the most famous.|蔬菜、雞蛋與辣椒醬拌飯,以全州版本最有名。
+Thịt ba chỉ nướng, cuốn rau diếp với tỏi và ssamjang.|Grilled pork belly, wrapped in lettuce with garlic and ssamjang.|烤五花肉,用生菜包著蒜片與包飯醬吃。
+Bánh gạo sốt cay ngọt, món ăn vặt đường phố.|Rice cakes in sweet-spicy sauce, a street snack.|甜辣醬年糕,街頭小吃。
+Mì lạnh nước dùng thanh, hợp mùa hè.|Cold noodles in a light broth, perfect for summer.|清爽湯頭的冷麵,夏天最合適。
+Bánh rán nhân đường nâu và quế, hợp mùa đông.|Pancake filled with brown sugar and cinnamon, ideal for winter.|內餡為黑糖與肉桂的煎餅,冬天最對味。
+Một tấm poster để bắt đầu lên kế hoạch.|One poster to start your planning.|用一張海報開始規劃行程。
+Đêm ở Seoul|A night in Seoul|首爾之夜
+Namsan Tower và đèn thành phố|Namsan Tower and the city lights|南山塔與城市燈火
+Poster đêm Seoul với Namsan Tower|Night poster of Seoul with Namsan Tower|首爾夜景海報:南山塔
+Một đoạn ngắn để cảm nhận nhịp sống Seoul.|A short clip to feel the rhythm of life in Seoul.|用一段短片感受首爾的生活節奏。
+Video ngắn giới thiệu Seoul|Short video introducing Seoul|介紹首爾的短片
+Phát hoặc dừng video|Play or pause video|播放或暫停影片
+Bật hoặc tắt tiếng|Turn sound on or off|開啟或關閉聲音
+Nhận tư vấn|Get advice|獲取諮詢
+Họ và tên|Full name|姓名
+Email|Email|電子郵件
+Số điện thoại|Phone number|電話號碼
+Bạn muốn đi khi nào, mấy người?|When do you want to go, and how many people?|你想何時出發、幾個人?
+Gửi yêu cầu|Send request|送出需求
+Nhập họ tên (ít nhất 2 ký tự).|Enter your name (at least 2 characters).|請輸入姓名(至少 2 個字)。
+Email chưa đúng, ví dụ ten@gmail.com.|Invalid email, e.g. name@gmail.com.|電子郵件格式不正確,例如 name@gmail.com。
+Số điện thoại Việt Nam gồm 10 số, bắt đầu bằng 0.|A Vietnamese phone number has 10 digits and starts with 0.|越南電話號碼為 10 碼,以 0 開頭。
+Viết ít nhất 10 ký tự để tư vấn đúng nhu cầu.|Write at least 10 characters so we can advise you properly.|請至少輸入 10 個字,以便提供合適建議。
+Đã nhận yêu cầu. Chúng tôi sẽ liên hệ trong 24 giờ.|Request received. We will contact you within 24 hours.|已收到您的需求,我們將在 24 小時內聯絡您。
+© 2026 Seoul – Hành trình. Giá và quy định có thể thay đổi, hãy kiểm tra trước chuyến đi.|© 2026 Seoul – Journey. Prices and rules may change; check before you travel.|© 2026 首爾・旅程。價格與規定可能變動,出發前請再確認。
+Menu|Menu|選單
+Đóng|Close|關閉
+Mở menu|Open menu|開啟選單
+Lọc theo vùng|Filter by region|依地區篩選
+Biểu đồ cơ cấu chi phí|Cost breakdown chart|費用結構圖
+Lên đầu trang|Back to top|回到頁首
+Ngôn ngữ|Language|語言
+Seoul – Tạp chí hành trình|Seoul – Journey Magazine|首爾・旅程誌
+Cung điện Gyeongbokgung buổi sớm giữa núi Bugaksan|Gyeongbokgung Palace at dawn against Bugaksan mountain|清晨北岳山下的景福宮
+Hoa anh đào nở bên đường|Cherry blossoms along a road|路邊盛開的櫻花
+Bờ biển Haeundae mùa hè|Haeundae beach in summer|夏日的海雲台海灘
+Lá phong đỏ ở núi Seorak|Red maple leaves on Mount Seorak|雪嶽山的紅楓
+Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古村`.trim().split('\n').forEach(r => { const [v, ...x] = r.split('|'); L[v.trim()] = x.map(s => s.trim()) });
+        let lang = 'vi';
+        const T = s => { if (lang === 'vi') return s; const m = L[s]; return m ? m[lang === 'en' ? 0 : 1] : s };
+        const OKV = 'Đã nhận yêu cầu. Chúng tôi sẽ liên hệ trong 24 giờ.';
+
+
+        /* ---------- Dữ liệu ---------- */
+        const DEST = [
+            { n: 'Seoul', k: '서울', r: 'Thủ đô', g: '#1b2a5c,#c8332b', d: 'Cung điện cổ cạnh tháp kính. Metro phủ khắp nơi.', s: '3–4 đêm', p: 'Gyeongbokgung, Bukchon, Myeongdong, chợ Gwangjang, sông Hàn' },
+            { n: 'Busan', k: '부산', r: 'Duyên hải', g: '#1b2a5c,#2f7d9b', d: 'Thành phố cảng, biển Haeundae và làng Gamcheon nhiều màu.', s: '2–3 đêm', p: 'Gamcheon, Haeundae, chợ cá Jagalchi, đền Haedong Yonggungsa. KTX Seoul–Busan khoảng 2h30' },
+            { n: 'Jeju', k: '제주', r: 'Duyên hải', g: '#2f7d5b,#1b2a5c', d: 'Đảo núi lửa, đường bờ biển, vườn quýt.', s: '3 đêm', p: 'Hallasan, Seongsan Ilchulbong, thác Cheonjeyeon. Nên thuê xe. Bay Seoul–Jeju khoảng 1h10' },
+            { n: 'Gyeongju', k: '경주', r: 'Cổ đô', g: '#e3a82b,#0e1013', d: 'Cố đô Silla ngàn năm, lăng mộ xanh cỏ, đền Bulguksa.', s: '1–2 đêm', p: 'Bulguksa, Daereungwon, Donggung Palace buổi tối. Đi xe đạp rất hợp' },
+            { n: 'Seorak', k: '설악', r: 'Miền núi', g: '#c8332b,#0e1013', d: 'Vườn quốc gia đá granit, lá đỏ thu và tuyết đông.', s: '1–2 đêm', p: 'Cáp treo Gwongeumseong, đỉnh Ulsanbawi, làng Sokcho. Từ Seoul đi xe buýt khoảng 2h30' },
+            { n: 'Jeonju', k: '전주', r: 'Cổ đô', g: '#2f7d5b,#e3a82b', d: 'Làng hanok và quê hương của cơm trộn bibimbap.', s: '1 đêm', p: 'Hanok Village, chợ đêm Nambu, ngủ homestay hanok. Từ Seoul khoảng 2h bằng tàu KTX' }];
+        const FOOD = [
+            ['김치찌개', 'Kimchi jjigae', 'Lẩu kimchi cay chua, ăn với cơm trắng.', '8.000–10.000₩ (≈150–185.000₫)'],
+            ['비빔밥', 'Bibimbap', 'Cơm trộn rau, trứng, gochujang. Bản Jeonju nổi tiếng nhất.', '10.000–13.000₩ (≈185–240.000₫)'],
+            ['삼겹살', 'Samgyeopsal', 'Thịt ba chỉ nướng, cuốn rau diếp với tỏi và ssamjang.', '15.000–18.000₩/người (≈280–330.000₫)'],
+            ['떡볶이', 'Tteokbokki', 'Bánh gạo sốt cay ngọt, món ăn vặt đường phố.', '4.000–6.000₩ (≈75–110.000₫)'],
+            ['냉면', 'Naengmyeon', 'Mì lạnh nước dùng thanh, hợp mùa hè.', '10.000–12.000₩ (≈185–220.000₫)'],
+            ['호떡', 'Hotteok', 'Bánh rán nhân đường nâu và quế, hợp mùa đông.', '1.500–2.500₩ (≈28–46.000₫)']];
+
+        /* ---------- Preloader (<2,5s) rồi mở màn ---------- */
+        function intro() {
+            gsap.timeline().to('#pre', { yPercent: -100, duration: 1, ease: 'expo.inOut', delay: RM ? 0 : 1.4 })
+                .from('.hero h1 i', { yPercent: 110, duration: 1.1, stagger: .12, ease: EASE }, '-=.5')
+                .from('.hero p,.hero .cta', { opacity: 0, y: 20, duration: .8, stagger: .1 }, '-=.6');
+        }
+        if (RM) $('#pre').remove(); else addEventListener('load', intro);
+        if (RM) addEventListener('load', () => { });
+
+        /* ---------- Lenis + ScrollTrigger ---------- */
+        let lenis;
+        if (!RM && window.Lenis) { lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0) }
+
+        /* ---------- Header, tiến độ, nút lên đầu ---------- */
+        let last = 0; const hd = $('#hd'), up = $('#upc');
+        addEventListener('scroll', () => {
+            const y = scrollY, h = document.documentElement.scrollHeight - innerHeight, p = y / h;
+            hd.classList.toggle('sc', y > 60); hd.classList.toggle('hide', y > last && y > 300 && !$('#nav').classList.contains('open')); last = y;
+            $('#bar').style.transform = `scaleX(${p})`; up.style.strokeDashoffset = 132 * (1 - p);
+        }, { passive: true });
+        $('#up').onclick = () => lenis ? lenis.scrollTo(0) : scrollTo({ top: 0 });
+        const nav = $('#nav'), mb = $('#mb');
+        mb.onclick = () => {
+            const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = T(o ? 'Đóng' : 'Menu');
+            $$('#nav a').forEach((a, i) => a.style.transitionDelay = o ? `${.25 + i * .07}s` : '0s')
+        };
+        $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); mb.textContent = T('Menu') }));
+
+        /* ---------- Chuyển trang mượt khi đổi hash ---------- */
+        $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+            const id = a.getAttribute('href'), t = $(id); if (!t) return; e.preventDefault();
+            const go = () => { lenis ? lenis.scrollTo(t, { immediate: true }) : t.scrollIntoView(); try { history.pushState(null, '', id) } catch (e) { } };
+            if (RM) { go(); return }
+            gsap.timeline().set('#wipe', { yPercent: 0, y: '100%' }).to('#wipe', { y: 0, duration: .5, ease: 'power3.inOut' }).add(go).to('#wipe', { y: '-100%', duration: .6, ease: 'power3.inOut' });
+        }));
+
+        /* ---------- Hero parallax ---------- */
+        if (!RM) gsap.to('.hero-bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', scrub: true, start: 'top top', end: 'bottom top' } });
+        /* magnetic CTA */
+        $$('.mag').forEach(b => { if (RM) return; b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4 }) }); b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' })) });
+
+        /* ---------- Đếm số ---------- */
+        $$('[data-n]').forEach(el => {
+            const n = +el.dataset.n, s = el.dataset.s, o = { v: 0 };
+            const w = () => el.textContent = (s === '₩' ? fmt(o.v) + '₩' : fmt(o.v) + s);
+            ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: n, duration: RM ? .01 : 1.8, ease: 'power3.out', onUpdate: w }) })
+        });
+
+        /* ---------- Bốn mùa: pin ngang + canvas hạt ---------- */
+        const cv = $('#fx'), cx = cv.getContext('2d'); let W, H, season = 0, P = [];
+        const SEA = [{ c: '#f9d3dc', n: 40, f: p => { cx.fillStyle = '#f4a6b8'; cx.beginPath(); cx.ellipse(p.x, p.y, 5, 3, p.r, 0, 7); cx.fill() } },
+        { c: '#fff', n: 25, f: p => { cx.strokeStyle = 'rgba(255,255,255,.8)'; cx.beginPath(); cx.arc(p.x, p.y, p.s * 2, 0, 7); cx.stroke() } },
+        { c: '#c8332b', n: 35, f: p => { cx.fillStyle = '#c8332b'; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillRect(-5, -5, 10, 8); cx.restore() } },
+        { c: '#fff', n: 70, f: p => { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill() } }];
+        function size() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight }
+        function seed() { P = Array.from({ length: SEA[season].n }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 1 + Math.random() * 3, r: Math.random() * 6, v: .5 + Math.random() * 1.5, w: Math.random() * 2 })) }
+        function tick() { cx.clearRect(0, 0, W, H); for (const p of P) { p.y += p.v * (season === 1 ? -1 : 1); p.x += Math.sin(p.y / 40 + p.w) * .8; p.r += .03; if (p.y > H + 10) p.y = -10; if (p.y < -10) p.y = H + 10; SEA[season].f(p) } requestAnimationFrame(tick) }
+        if (!RM) {
+            size(); seed(); tick(); addEventListener('resize', size);
+            const tr = $('.track'), sec = $('.seasons');
+            const dist = () => tr.scrollWidth - innerWidth;
+            const mm = gsap.matchMedia();
+            gsap.to(tr, {
+                x: () => -dist(), ease: 'none', scrollTrigger: {
+                    trigger: sec, pin: true, scrub: .8, end: () => '+=' + dist(), invalidateOnRefresh: true,
+                    onUpdate: s => { const i = Math.min(3, Math.round(s.progress * 3)); if (i !== season) { season = i; sec.style.background = $$('.se')[i].dataset.c; seed() } }
+                }
+            });
+            $$('.se .ph').forEach(el => gsap.from(el, { clipPath: 'inset(0 100% 0 0 round 14px)', duration: 1.2, ease: EASE, scrollTrigger: { trigger: '.seasons', start: 'top 60%' } }));
+        }
+
+        /* ---------- Điểm đến: lưới, lọc FLIP, modal ---------- */
+        const grid = $('#grid');
+        function renderDest() { grid.innerHTML = DEST.map((d, i) => `<button class="card" data-r="${d.r}" data-i="${i}" style="--g:linear-gradient(150deg,${d.g})" aria-label="${T('Xem')} ${T(d.n)}"><img src="images/${d.n.toLowerCase()}.jpg" alt="${T('Cảnh')} ${T(d.n)}" loading="lazy" onerror="this.remove()"><div><h3>${T(d.n)} <small>${d.k}</small></h3><p>${T(d.d)}</p></div></button>`).join(''); const f = $('.flt .on').dataset.f; $$('.card').forEach(c => c.style.display = (f === 'all' || c.dataset.r === f) ? '' : 'none') }
+        $$('.flt button').forEach(b => b.onclick = () => {
+            $$('.flt button').forEach(x => x.classList.toggle('on', x === b));
+            const cards = $$('.card'), first = cards.map(c => c.getBoundingClientRect());
+            cards.forEach(c => c.style.display = (b.dataset.f === 'all' || c.dataset.r === b.dataset.f) ? '' : 'none');
+            cards.forEach((c, i) => {
+                if (c.style.display === 'none') return; const l = c.getBoundingClientRect();
+                gsap.fromTo(c, { x: first[i].left - l.left, y: first[i].top - l.top, opacity: first[i].width ? 1 : 0, scale: .9 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: RM ? .01 : .8, ease: EASE, clearProps: 'transform' })
+            });
+            ScrollTrigger.refresh()
+        });
+        const md = $('#modal'), box = $('.mbox'); let from = null;
+        grid.addEventListener('click', e => {
+            const c = e.target.closest('.card'); if (!c) return; const d = DEST[c.dataset.i]; from = c;
+            $('#mt').textContent = `${T(d.n)} (${d.k})`; $('#md').textContent = T(d.d); $('#ms').textContent = T(d.s); $('#mp').textContent = T(d.p);
+            $('.mimg').style.cssText = `--g:linear-gradient(150deg,${d.g});background-image:var(--g)`;
+            md.hidden = false; lenis && lenis.stop();
+            const a = c.getBoundingClientRect(), b = box.getBoundingClientRect();
+            gsap.fromTo(box, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, opacity: .4 }, { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, duration: RM ? .01 : .9, ease: EASE });
+            $('#mx').focus()
+        });
+        function closeM() {
+            const a = from.getBoundingClientRect(), b = box.getBoundingClientRect();
+            gsap.to(box, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, opacity: 0, duration: RM ? .01 : .6, ease: 'expo.inOut', onComplete: () => { md.hidden = true; lenis && lenis.start(); from.focus() } })
+        }
+        $('#mx').onclick = closeM; md.addEventListener('click', e => { if (e.target === md) closeM() }); addEventListener('keydown', e => { if (e.key === 'Escape' && !md.hidden) closeM() });
+
+        /* ---------- Ẩm thực: carousel kéo + quán tính + tilt 3D ---------- */
+        const rail = $('#rail'), car = $('#car');
+        function renderFood() { rail.innerHTML = FOOD.map(f => `<article class="dish"><b>${f[0]}</b><h3>${f[1]}</h3><p>${T(f[2])}</p><span>${f[3].replace('/người', '/' + T('người'))}</span></article>`).join('') }
+        let x = 0, vx = 0, drag = false, sx = 0, px = 0; const maxX = () => Math.min(0, innerWidth - rail.scrollWidth - 40);
+        const clamp = v => Math.max(maxX(), Math.min(0, v));
+        car.addEventListener('pointerdown', e => { drag = true; sx = px = e.clientX; car.setPointerCapture(e.pointerId); car.style.cursor = 'grabbing' });
+        car.addEventListener('pointermove', e => { if (!drag) return; vx = e.clientX - px; px = e.clientX; x = clamp(x + vx) });
+        ['pointerup', 'pointercancel'].forEach(ev => car.addEventListener(ev, () => { drag = false; car.style.cursor = '' }));
+        gsap.ticker.add(() => { if (!drag) { x = clamp(x + vx); vx *= .94 } rail.style.transform = `translate3d(${x}px,0,0)` });
+        rail.addEventListener('mousemove', e => { const c = e.target.closest('.dish'); if (!c || RM) return; const r = c.getBoundingClientRect(); const rx = (e.clientY - r.top) / r.height - .5, ry = (e.clientX - r.left) / r.width - .5; c.style.transform = `perspective(700px) rotateX(${-rx * 14}deg) rotateY(${ry * 14}deg)` }); rail.addEventListener('mouseout', e => { const c = e.target.closest('.dish'); if (c && !c.contains(e.relatedTarget)) c.style.transform = '' });
+
+        /* ---------- Form ---------- */
+        const rules = { n: v => v.trim().length >= 2 || 'Nhập họ tên (ít nhất 2 ký tự).', e: v => /^\S+@\S+\.\S+$/.test(v) || 'Email chưa đúng, ví dụ ten@gmail.com.', t: v => /^(0|\+84)\d{9}$/.test(v.replace(/\s/g, '')) || 'Số điện thoại Việt Nam gồm 10 số, bắt đầu bằng 0.', m: v => v.trim().length >= 10 || 'Viết ít nhất 10 ký tự để tư vấn đúng nhu cầu.' };
+        const chk = el => { const r = rules[el.id](el.value), w = el.parentNode; w.classList.toggle('bad', r !== true); w.classList.toggle('good', r === true); $('em', w).textContent = r === true ? '' : T(r); return r === true };
+        $$('.fl input,.fl textarea').forEach(el => el.addEventListener('input', () => chk(el)));
+        $('#fm').addEventListener('submit', e => {
+            e.preventDefault(); const ok = $$('.fl input,.fl textarea').map(chk).every(Boolean); if (!ok) return $('.bad input,.bad textarea').focus();
+            $('#ok').style.display = 'block'; requestAnimationFrame(() => $('#ok').classList.add('show')); $('#okt').textContent = T(OKV); e.target.reset(); $$('.fl').forEach(w => w.classList.remove('good'))
+        });
+
+        /* ---------- Con trỏ tùy chỉnh (chỉ desktop) ---------- */
+        if (matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) {
+            document.body.classList.add('cur'); let rx = 0, ry = 0, mx2 = 0, my = 0;
+            addEventListener('mousemove', e => { mx2 = e.clientX; my = e.clientY; gsap.set('#dot', { x: mx2, y: my }) });
+            gsap.ticker.add(() => { rx += (mx2 - rx) * .15; ry += (my - ry) * .15; gsap.set('#ring', { x: rx, y: ry }) });
+            document.addEventListener('mouseover', e => $('#ring').classList.toggle('v', !!e.target.closest('.card')))
+        }
+
+        /* ---------- Lịch sử Seoul: mỗi mốc mở dần từ trên xuống ---------- */
+        if (!RM) $$('.era li').forEach(li => gsap.fromTo(li, { clipPath: 'inset(0 0 100% 0)', y: 24 }, { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 1, ease: EASE, clearProps: 'clipPath,transform', scrollTrigger: { trigger: li, start: 'top 88%' } }));
+
+        /* ---------- Poster + video ngắn ---------- */
+        if (!RM) {
+            gsap.from('.pp', { scale: .88, opacity: 0, y: 40, duration: 1, stagger: .15, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.pp', start: 'top 80%' } });
+            gsap.fromTo('#vbox', { clipPath: 'inset(10% 10% 10% 10% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '#vbox', start: 'top 90%', end: 'top 30%', scrub: true } })
+        }
+        {
+            const v = $('#vid'), pb = $('#vp'), mt = $('#vm'); let manual = false;
+            $('source', v).addEventListener('error', () => { v.remove(); $('.vctl').hidden = true });
+            const sync = () => { pb.textContent = v.paused ? '▶' : '❚❚'; pb.setAttribute('aria-pressed', !v.paused) };
+            v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+            pb.onclick = () => { if (v.paused) { manual = false; v.play().catch(() => { }) } else { manual = true; v.pause() } };
+            mt.onclick = () => { v.muted = !v.muted; mt.textContent = v.muted ? '🔇' : '🔊'; mt.setAttribute('aria-pressed', !v.muted) };
+            if (!RM) new IntersectionObserver(([e]) => { if (!document.contains(v)) return; if (e.isIntersecting && !manual) v.play().catch(() => { }); else v.pause() }, { threshold: .5 }).observe(v)
+        }
+
+        /* ---------- Chuyển ngôn ngữ ---------- */
+        const SK = '#grid,#rail,#tl,#ch,#mb,#vp,#vm,[data-n],#vh,#vf,#vd,#vp,#rk,#rv,#mt,#md,#ms,#mp,#okt,em,script,style', TN = [], TA = [];
+        {
+            const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { if (n.nodeValue.trim() && !n.parentElement.closest(SK)) TN.push([n, n.nodeValue.trim(), n.nodeValue]) }
+            $$('[alt],[aria-label]').forEach(e => { if (e.closest('#grid')) return;['alt', 'aria-label'].forEach(a => e.hasAttribute(a) && TA.push([e, a, e.getAttribute(a)])) })
+        }
+        function setLang(l) {
+            lang = l; try { localStorage.setItem('lang', l) } catch (e) { }
+            document.documentElement.lang = { vi: 'vi', en: 'en', zh: 'zh-Hant' }[l];
+            TN.forEach(([n, k, o]) => { n.nodeValue = o.replace(k, () => T(k)) }); TA.forEach(([e, a, k]) => e.setAttribute(a, T(k)));
+            mb.textContent = T(nav.classList.contains('open') ? 'Đóng' : 'Menu');
+            document.title = T('Seoul – Tạp chí hành trình');
+            renderDest(); renderFood();
+            $$('.fl input,.fl textarea').forEach(el => el.parentNode.classList.contains('bad') && chk(el));
+            if ($('#okt').textContent) $('#okt').textContent = T(OKV);
+            $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l))
+        }
+        $$('#lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+        { let s = 'vi'; try { s = localStorage.getItem('lang') || 'vi' } catch (e) { } setLang(s); ScrollTrigger.refresh() }
+
+    </script>
+</body>
+
+</html>
