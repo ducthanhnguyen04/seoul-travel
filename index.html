@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Seoul</title>
-    <meta name="description" content="Cẩm nang du lịch Seoul cho người Việt: bốn mùa, điểm đến, lịch sử và ẩm thực.">
+    <title>Seoul – Journey Magazine</title>
+    <meta name="description" content="Seoul travel guide: four seasons, destinations, history and food.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -67,7 +67,7 @@
         }
 
         .big {
-            font: 900 clamp(3rem, 13vw, 10rem)/.95 var(--serif);
+            font: 900 clamp(2.4rem, 8vw, 6.5rem)/.95 var(--serif);
             letter-spacing: -.03em;
             margin-bottom: 2rem;
             color: var(--indigo)
@@ -354,14 +354,20 @@
             height: 100%;
             flex: none;
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
             align-items: center;
             gap: clamp(1rem, 4vw, 4rem);
             padding: 5rem clamp(1.2rem, 5vw, 5rem) 3rem
         }
 
+        .ph,
+        .tx {
+            min-width: 0
+        }
+
         .ph {
-            height: 78%;
+            width: 100%;
+            height: 72svh;
             border-radius: var(--r);
             overflow: hidden;
             background: linear-gradient(135deg, var(--indigo), var(--green));
@@ -375,7 +381,7 @@
         }
 
         .tx h2 {
-            font: 900 clamp(5rem, 16vw, 13rem)/.9 var(--serif);
+            font: 900 clamp(3rem, 7vw, 7rem)/.95 var(--serif);
             color: var(--ink);
             mix-blend-mode: multiply
         }
@@ -484,7 +490,7 @@
 
         .card:hover p,
         .card:focus-visible p {
-            max-height: 6rem;
+            max-height: 8rem;
             opacity: 1
         }
 
@@ -601,93 +607,75 @@
             font-weight: 700
         }
 
-        .form {
-            background: var(--hanji)
+        .game-sec {
+            background: var(--hanji);
+            overflow: clip
         }
 
-        form {
-            max-width: 36rem
+        .game-sec .bgk {
+            color: rgba(27, 42, 92, .07);
+            top: 4%;
+            right: -2vw
         }
 
-        .fl {
+        .game-wrap {
             position: relative;
-            margin-bottom: 1.6rem
+            z-index: 1;
+            max-width: 42rem
         }
 
-        .fl input,
-        .fl textarea {
-            width: 100%;
-            border: 0;
-            border-bottom: 2px solid var(--ink);
-            background: transparent;
-            padding: 1.4rem 0 .4rem;
-            font: inherit;
-            border-radius: 0
+        .game-wrap .lead {
+            margin-bottom: 2rem;
+            color: #2c313a
         }
 
-        .fl label {
-            position: absolute;
-            left: 0;
-            top: 1.2rem;
-            transition: .4s var(--e);
-            pointer-events: none;
-            color: #444
+        #gmodal {
+            position: fixed;
+            inset: 0;
+            z-index: 76;
+            display: grid;
+            place-items: center;
+            background: rgba(14, 16, 19, .82);
+            backdrop-filter: blur(8px);
+            padding: 1rem
         }
 
-        .fl input:focus+label,
-        .fl input:not(:placeholder-shown)+label,
-        .fl textarea:focus+label,
-        .fl textarea:not(:placeholder-shown)+label {
-            transform: translateY(-1.1rem) scale(.8);
-            transform-origin: 0 0
-        }
-
-        .fl em {
-            display: block;
-            color: #b3261e;
-            font-size: .85rem;
-            font-style: normal;
-            min-height: 1.2rem
-        }
-
-        .fl.bad input,
-        .fl.bad textarea {
-            border-color: #b3261e
-        }
-
-        .fl.good input,
-        .fl.good textarea {
-            border-color: var(--green)
-        }
-
-        #ok {
-            width: 70px;
-            margin-top: 1.5rem;
+        #gmodal[hidden] {
             display: none
         }
 
-        #ok circle,
-        #ok path {
-            fill: none;
-            stroke: var(--green);
-            stroke-width: 3;
-            stroke-dasharray: 160;
-            stroke-dashoffset: 160
+        .gframe-wrap {
+            position: relative;
+            width: min(1040px, 96vw);
+            height: min(860px, 90svh);
+            background: #211e39;
+            border-radius: var(--r);
+            border: 1px solid rgba(255, 255, 255, .16);
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .55)
         }
 
-        #ok.show circle,
-        #ok.show path {
-            animation: dr2 .9s var(--e) forwards
+        #gframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0
         }
 
-        #ok.show path {
-            animation-delay: .4s
-        }
-
-        @keyframes dr2 {
-            to {
-                stroke-dashoffset: 0
-            }
+        #gx {
+            position: absolute;
+            top: .75rem;
+            right: .75rem;
+            z-index: 2;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .35);
+            background: rgba(14, 16, 19, .75);
+            color: #fff;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer
         }
 
         footer {
@@ -829,16 +817,17 @@
             }
 
             .se {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 padding-top: 5rem
             }
 
             .ph {
+                width: 100%;
                 height: 42svh
             }
 
             .tx h2 {
-                font-size: 5rem
+                font-size: clamp(2.6rem, 12vw, 4.2rem)
             }
 
             .bw,
@@ -942,7 +931,7 @@
         }
 
         .his .big {
-            font-size: clamp(2.6rem, 7vw, 6rem)
+            font-size: clamp(2.2rem, 5.5vw, 4.8rem)
         }
 
         .lead {
@@ -1023,16 +1012,6 @@
             background: linear-gradient(0deg, rgba(0, 0, 0, .75), transparent 55%)
         }
 
-        .pp::before {
-            content: "";
-            position: absolute;
-            inset: 12px;
-            border: 1px solid rgba(255, 255, 255, .6);
-            border-radius: calc(var(--r) - 4px);
-            z-index: 2;
-            pointer-events: none
-        }
-
         .pk {
             position: absolute;
             z-index: 1;
@@ -1094,10 +1073,17 @@
 
         .vctl {
             position: absolute;
+            left: 1rem;
             right: 1rem;
             bottom: 1rem;
             display: flex;
-            gap: .5rem;
+            align-items: center;
+            gap: .65rem;
+            padding: .45rem .6rem;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 255, 255, .28);
+            background: rgba(14, 16, 19, .58);
+            backdrop-filter: blur(10px);
             z-index: 2
         }
 
@@ -1106,15 +1092,31 @@
         }
 
         .vctl button {
-            width: 48px;
-            height: 48px;
+            flex: none;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, .7);
-            background: rgba(14, 16, 19, .55);
-            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, .55);
+            background: rgba(255, 255, 255, .08);
             color: #fff;
-            font-size: 1rem;
+            font-size: .95rem;
             cursor: pointer
+        }
+
+        #vs {
+            flex: 1;
+            min-width: 0;
+            height: 6px;
+            accent-color: var(--gold);
+            cursor: pointer
+        }
+
+        #vt {
+            flex: none;
+            font-size: .8rem;
+            font-variant-numeric: tabular-nums;
+            color: rgba(255, 255, 255, .9);
+            padding: 0 .25rem
         }
 
         @media(max-width:800px) {
@@ -1139,12 +1141,11 @@
     <div id="dot"></div>
     <div id="ring"><span>Xem</span></div>
     <header id="hd"><a href="#top" class="logo">서울</a>
-        <div id="lang" role="group" aria-label="Ngôn ngữ"><button data-l="vi">VI</button><button
-                data-l="en">EN</button><button data-l="zh" lang="zh-Hant">繁</button></div>
+        <div id="lang" role="group" aria-label="Ngôn ngữ"><button data-l="en">EN</button><button
+                data-l="vi">VI</button><button data-l="zh" lang="zh-Hant">繁</button></div>
         <button id="mb" aria-label="Mở menu" aria-expanded="false">Menu</button>
         <nav id="nav"><a href="#mua">Bốn mùa</a><a href="#diem-den">Điểm đến</a><a href="#lich-su">Lịch sử</a><a
-                href="#am-thuc">Ẩm thực</a><a href="#poster">Poster</a><a href="#video">Video</a><a href="#tu-van">Tư
-                vấn</a></nav>
+                href="#am-thuc">Ẩm thực</a><a href="#poster">Poster</a><a href="#video">Video</a><a href="#game">Trò chơi</a></nav>
     </header>
 
     <main id="top">
@@ -1155,14 +1156,14 @@
             <div class="hero-in">
                 <h1 aria-label="Seoul, bốn mùa bốn câu chuyện"><span class="ln"><i>Seoul,</i></span><span
                         class="ln"><i>bốn mùa</i></span><span class="ln"><i>bốn câu chuyện</i></span></h1>
-                <p>Cẩm nang cho người Việt: bay mấy tiếng, đi mùa nào, tiêu bao nhiêu.</p>
+                <p>Seoul – Giao thoa văn hóa, kết nối tương lai.</p>
                 <a href="#diem-den" class="cta mag">Chọn điểm đến</a>
             </div>
             <div class="scr" aria-hidden="true"><b></b>Cuộn xuống</div>
         </section>
 
         <section class="stats">
-            <div><strong data-n="6" data-s="">0</strong><span>điểm đến trong cẩm nang này</span></div>
+            <div><strong data-n="4" data-s="">0</strong><span>điểm đến trong cẩm nang này</span></div>
             <div><strong data-n="-5" data-s="°C">0</strong><span>đến 30°C: biên độ nhiệt từ đông sang hè</span></div>
             <div><strong data-n="28000" data-s="₩">0</strong><span>chi phí trung bình mỗi ngày (khoảng 520.000 ₫)</span>
             </div>
@@ -1173,7 +1174,7 @@
         <section id="mua" class="seasons"><canvas id="fx" aria-hidden="true"></canvas>
             <div class="track">
                 <article class="se" data-c="#f3c9d1">
-                    <div class="ph"><img src="images/xuan.jpg" alt="Hoa anh đào nở bên đường" loading="lazy"
+                    <div class="ph"><img src="images/xuan.png" alt="Hoa anh đào nở bên đường" loading="lazy"
                             onerror="this.remove()"></div>
                     <div class="tx">
                         <h2>Xuân</h2>
@@ -1182,7 +1183,7 @@
                     </div>
                 </article>
                 <article class="se" data-c="#7fc3d9">
-                    <div class="ph"><img src="images/ha.jpg" alt="Bờ biển Haeundae mùa hè" loading="lazy"
+                    <div class="ph"><img src="images/ha.png" alt="Bờ biển Haeundae mùa hè" loading="lazy"
                             onerror="this.remove()"></div>
                     <div class="tx">
                         <h2>Hạ</h2>
@@ -1191,7 +1192,7 @@
                     </div>
                 </article>
                 <article class="se" data-c="#e08a3c">
-                    <div class="ph"><img src="images/thu.jpg" alt="Lá phong đỏ ở núi Seorak" loading="lazy"
+                    <div class="ph"><img src="images/thu.png" alt="Lá phong đỏ ở núi Seorak" loading="lazy"
                             onerror="this.remove()"></div>
                     <div class="tx">
                         <h2>Thu</h2>
@@ -1200,7 +1201,7 @@
                     </div>
                 </article>
                 <article class="se" data-c="#9fb4d6">
-                    <div class="ph"><img src="images/dong.jpg" alt="Tuyết phủ làng cổ Jeonju" loading="lazy"
+                    <div class="ph"><img src="images/dong.png" alt="Tuyết phủ làng cổ Jeonju" loading="lazy"
                             onerror="this.remove()"></div>
                     <div class="tx">
                         <h2>Đông</h2>
@@ -1214,8 +1215,8 @@
         <section id="diem-den" class="dest">
             <h2 class="big">Điểm đến</h2>
             <div class="flt" role="group" aria-label="Lọc theo vùng"><button class="on" data-f="all">Tất
-                    cả</button><button data-f="Thủ đô">Thủ đô</button><button data-f="Duyên hải">Duyên
-                    hải</button><button data-f="Miền núi">Miền núi</button><button data-f="Cổ đô">Cổ đô</button></div>
+                    cả</button><button data-f="Văn hóa">Văn hóa</button><button data-f="Mua sắm">Mua
+                    sắm</button><button data-f="Ngắm cảnh">Ngắm cảnh</button></div>
             <div class="grid" id="grid"></div>
         </section>
         <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
@@ -1225,7 +1226,7 @@
                     <h3 id="mt"></h3>
                     <p id="md"></p>
                     <dl>
-                        <dt>Nên ở</dt>
+                        <dt id="msl">Tham quan</dt>
                         <dd id="ms"></dd>
                         <dt>Điểm nên đến</dt>
                         <dd id="mp"></dd>
@@ -1294,34 +1295,31 @@
             <p class="hint">Một đoạn ngắn để cảm nhận nhịp sống Seoul.</p>
             <div class="vbox" id="vbox">
                 <div class="vfall" aria-hidden="true">영상</div>
-                <video id="vid" muted loop playsinline preload="metadata" poster="images/video-poster.jpg"
+                <video id="vid" muted loop playsinline preload="metadata"
                     aria-label="Video ngắn giới thiệu Seoul">
-                    <source src="video/hanquoc.mp4" type="video/mp4">
+                    <source src="images/Seoul_720p.mp4" type="video/mp4">
                 </video>
-                <div class="vctl"><button id="vp" type="button" aria-label="Phát hoặc dừng video">▶</button><button
-                        id="vm" type="button" aria-label="Bật hoặc tắt tiếng" aria-pressed="false">🔇</button></div>
+                <div class="vctl"><button id="vp" type="button" aria-label="Phát hoặc dừng video">▶</button><input
+                        id="vs" type="range" min="0" max="100" step="0.1" value="0" aria-label="Tua video"><span
+                        id="vt">0:00 / 0:00</span><button id="vm" type="button" aria-label="Bật hoặc tắt tiếng"
+                        aria-pressed="false">🔇</button></div>
             </div>
         </section>
 
-        <section id="tu-van" class="form">
-            <h2 class="big">Nhận tư vấn</h2>
-            <form id="fm" novalidate>
-                <div class="fl"><input id="n" required placeholder=" " autocomplete="name"><label for="n">Họ và
-                        tên</label><em></em></div>
-                <div class="fl"><input id="e" type="email" required placeholder=" " autocomplete="email"><label
-                        for="e">Email</label><em></em></div>
-                <div class="fl"><input id="t" type="tel" required placeholder=" " autocomplete="tel"><label for="t">Số
-                        điện thoại</label><em></em></div>
-                <div class="fl"><textarea id="m" required minlength="10" placeholder=" " rows="3"></textarea><label
-                        for="m">Bạn muốn đi khi nào, mấy người?</label><em></em></div>
-                <button class="cta mag" type="submit">Gửi yêu cầu</button>
-                <svg id="ok" viewBox="0 0 52 52" aria-hidden="true">
-                    <circle cx="26" cy="26" r="24" />
-                    <path d="M14 27l8 8 16-17" />
-                </svg>
-                <p id="okt" role="status"></p>
-            </form>
+        <section id="game" class="game-sec"><span class="bgk" aria-hidden="true">놀이</span>
+            <div class="game-wrap">
+                <h2 class="big">Trò chơi Seoul</h2>
+                <p class="lead">Khám phá Seoul qua một thử thách nhỏ thú vị. Nhấn nút bên dưới để bắt đầu chơi.</p>
+                <button class="cta mag" id="playBtn" type="button">Play Game</button>
+            </div>
         </section>
+
+        <div id="gmodal" role="dialog" aria-modal="true" aria-label="Trò chơi Seoul" hidden>
+            <div class="gframe-wrap">
+                <button id="gx" type="button" aria-label="Đóng">×</button>
+                <iframe id="gframe" title="Blast the Boba!" src="about:blank"></iframe>
+            </div>
+        </div>
     </main>
 
     <footer><span class="bgk" aria-hidden="true">서울</span>
@@ -1339,7 +1337,7 @@
         /* Seoul – Hành trình | script.js */
         const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
         const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-        const EASE = 'expo.out', fmt = n => Math.round(n).toLocaleString('vi-VN');
+        const EASE = 'expo.out', fmt = n => Math.round(n).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
         gsap.registerPlugin(ScrollTrigger);
         /* ---------- i18n: khóa là câu tiếng Việt gốc; mỗi dòng: vi|en|zh-Hant ---------- */
         const L = {}; `Bốn mùa|Seasons|四季
@@ -1348,13 +1346,13 @@
 Lịch sử|History|歷史
 Poster|Poster|海報
 Video|Video|影片
-Tư vấn|Contact|諮詢
+Trò chơi|Game|遊戲
 Hành trình|Journey|旅程
 Seoul,|Seoul,|首爾,
 bốn mùa|four seasons|四季
 bốn câu chuyện|four stories|四個故事
 Seoul, bốn mùa bốn câu chuyện|Seoul, four seasons, four stories|首爾,四季,四個故事
-Cẩm nang cho người Việt: bay mấy tiếng, đi mùa nào, tiêu bao nhiêu.|A guide for Vietnamese travellers: flight time, best season, how much to spend.|給越南旅客的指南:飛多久、哪個季節去、要花多少錢。
+Seoul – Giao thoa văn hóa, kết nối tương lai.|Seoul – Where cultures meet, connecting the future.|首爾 – 文化交融，連結未來。
 Chọn điểm đến|Pick a destination|選擇目的地
 Cuộn xuống|Scroll|向下捲動
 điểm đến trong cẩm nang này|destinations in this guide|本指南收錄的目的地
@@ -1370,11 +1368,10 @@ Tháng 6–8: nóng ẩm 25–32°C, mưa mùa cuối tháng 6 đến tháng 7. 
 Cuối tháng 10 đến đầu tháng 11: lá phong đỏ rực ở Seorak, Naejangsan. 10–20°C, trời khô, đây là mùa đẹp và dễ chịu nhất.|Late October to early November: red maple leaves at Seorak and Naejangsan. 10–20°C and dry, the most beautiful and comfortable season.|10 月底至 11 月初:雪嶽山、內藏山楓葉火紅。氣溫 10–20°C、天氣乾爽,是最美也最舒適的季節。
 Tháng 12–2: -8 đến 3°C. Trượt tuyết ở Pyeongchang, suối nước nóng, lẩu nóng. Mang áo giữ nhiệt, găng tay, miếng dán giữ ấm.|December–February: -8 to 3°C. Skiing in Pyeongchang, hot springs, hot pots. Bring thermal wear, gloves and heat packs.|12–2 月:-8 至 3°C。可到平昌滑雪、泡溫泉、吃火鍋。帶發熱衣、手套與暖暖包。
 Tất cả|All|全部
-Thủ đô|Capital|首都
-Duyên hải|Coast|沿海
-Miền núi|Mountains|山區
-Cổ đô|Old capital|古都
-Nên ở|Stay|建議停留
+Văn hóa|Culture|文化
+Mua sắm|Shopping|購物
+Ngắm cảnh|Viewpoint|觀景
+Tham quan|Visit|參觀
 Điểm nên đến|Must-see|必訪景點
 Lịch sử Seoul|History of Seoul|首爾的歷史
 Hơn 2.000 năm tuổi, Seoul từng là kinh đô của Baekje và Joseon, đi qua thời thuộc địa và chiến tranh để thành đô thị hơn 9 triệu dân.|More than 2,000 years old, Seoul has been capital of Baekje and Joseon, and came through colonial rule and war to become a city of over 9 million.|首爾已有兩千多年歷史,曾是百濟與朝鮮的都城,歷經殖民統治與戰爭,如今是人口逾 900 萬的大都會。
@@ -1389,33 +1386,24 @@ Kỳ tích sông Hàn đưa Seoul lên hàng đô thị lớn của châu Á: ch
 Muốn nhìn tận mắt: Gyeongbokgung, tường thành Hanyangdoseong (đoạn Naksan), Bảo tàng Lịch sử Seoul.|To see it yourself: Gyeongbokgung, the Hanyangdoseong city wall (Naksan section), Seoul Museum of History.|想親眼看看:景福宮、漢陽都城城牆(駱山段)、首爾歷史博物館。
 Xem|View|查看
 Cảnh|Scenery of|風景:
-Seoul|Seoul|首爾
-Busan|Busan|釜山
-Jeju|Jeju|濟州
-Gyeongju|Gyeongju|慶州
-Seorak|Seorak|雪嶽山
-Jeonju|Jeonju|全州
-Cung điện cổ cạnh tháp kính. Metro phủ khắp nơi.|Old palaces beside glass towers. Metro goes everywhere.|古宮緊鄰玻璃大樓,地鐵四通八達。
-Thành phố cảng, biển Haeundae và làng Gamcheon nhiều màu.|A port city with Haeundae beach and colourful Gamcheon village.|港口城市,有海雲台海灘與色彩繽紛的甘川洞文化村。
-Đảo núi lửa, đường bờ biển, vườn quýt.|Volcanic island, coastal roads, tangerine orchards.|火山島、海岸公路與橘子園。
-Cố đô Silla ngàn năm, lăng mộ xanh cỏ, đền Bulguksa.|Thousand-year Silla capital, grassy royal tombs, Bulguksa temple.|千年新羅古都,青草覆蓋的古墳與佛國寺。
-Vườn quốc gia đá granit, lá đỏ thu và tuyết đông.|Granite national park with red autumn leaves and winter snow.|花崗岩國家公園,秋有紅葉、冬有白雪。
-Làng hanok và quê hương của cơm trộn bibimbap.|Hanok village and the home of bibimbap.|韓屋村,也是拌飯的故鄉。
-3–4 đêm|3–4 nights|3–4 晚
-2–3 đêm|2–3 nights|2–3 晚
-3 đêm|3 nights|3 晚
-1–2 đêm|1–2 nights|1–2 晚
-1 đêm|1 night|1 晚
-Gyeongbokgung, Bukchon, Myeongdong, chợ Gwangjang, sông Hàn|Gyeongbokgung, Bukchon, Myeongdong, Gwangjang Market, Han River|景福宮、北村、明洞、廣藏市場、漢江
-Gamcheon, Haeundae, chợ cá Jagalchi, đền Haedong Yonggungsa. KTX Seoul–Busan khoảng 2h30|Gamcheon, Haeundae, Jagalchi fish market, Haedong Yonggungsa temple. KTX Seoul–Busan takes about 2h30|甘川洞、海雲台、札嘎其魚市場、海東龍宮寺。首爾至釜山搭 KTX 約 2 小時 30 分
-Hallasan, Seongsan Ilchulbong, thác Cheonjeyeon. Nên thuê xe. Bay Seoul–Jeju khoảng 1h10|Hallasan, Seongsan Ilchulbong, Cheonjeyeon Falls. Renting a car is best. Seoul–Jeju flight about 1h10|漢拏山、城山日出峰、天帝淵瀑布。建議租車。首爾飛濟州約 1 小時 10 分
-Bulguksa, Daereungwon, Donggung Palace buổi tối. Đi xe đạp rất hợp|Bulguksa, Daereungwon, Donggung Palace at night. Great by bicycle|佛國寺、大陵苑、夜晚的東宮。很適合騎單車
-Cáp treo Gwongeumseong, đỉnh Ulsanbawi, làng Sokcho. Từ Seoul đi xe buýt khoảng 2h30|Gwongeumseong cable car, Ulsanbawi peak, Sokcho town. About 2h30 by bus from Seoul|權金城纜車、蔚山岩、束草。從首爾搭巴士約 2 小時 30 分
-Hanok Village, chợ đêm Nambu, ngủ homestay hanok. Từ Seoul khoảng 2h bằng tàu KTX|Hanok Village, Nambu night market, stay in a hanok guesthouse. About 2h from Seoul by KTX|韓屋村、南部夜市,住韓屋民宿。從首爾搭 KTX 約 2 小時
+Gyeongbokgung|Gyeongbokgung|景福宮
+Làng Bukchon Hanok|Bukchon Hanok Village|北村韓屋村
+Myeongdong|Myeongdong|明洞
+N Seoul Tower|N Seoul Tower|N 首爾塔
+Cung điện hoàng gia tráng lệ. Trải nghiệm lịch sử, kiến trúc và văn hóa truyền thống Hàn Quốc.|A magnificent royal palace. Experience Korea's history, architecture, and traditional culture.|宏偉的皇家宮殿。體驗韓國的歷史、建築與傳統文化。
+Những ngôi nhà truyền thống Hàn Quốc hòa cùng con ngõ nhỏ duyên dáng. Nơi lý tưởng để khám phá Seoul xưa.|Traditional Korean houses meet charming narrow streets. A perfect place to discover old Seoul.|傳統韓屋與迷人窄巷交織,是探索昔日首爾的絕佳去處。
+Thiên đường mua sắm của Seoul. Thỏa sức khám phá thời trang Hàn Quốc, mỹ phẩm và ẩm thực đường phố hấp dẫn.|Seoul's shopping paradise. Enjoy Korean fashion, beauty products, and delicious street food.|首爾的購物天堂。盡情享受韓國時尚、美妝產品與美味街頭小吃。
+Biểu tượng nổi tiếng của Seoul. Tận hưởng tầm nhìn toàn thành phố ngoạn mục và không khí lãng mạn trên cao.|A famous Seoul landmark. Enjoy breathtaking city views and a romantic atmosphere above the city.|首爾著名地標。居高臨下欣賞壯麗城市景觀，感受浪漫氛圍。
+1–2 giờ|1–2 hours|1–2 小時
+2–3 giờ|2–3 hours|2–3 小時
+Điện Geunjeongjeon, cổng Gwanghwamun, vườn thượng uyển, nghi lễ đổi gác hoàng gia.|Geunjeongjeon Hall, Gwanghwamun Gate, royal gardens, changing of the royal guard.|勤政殿、光化門、皇家園林、王宮守門將換崗儀式。
+Nhà Hanok truyền thống, các điểm ngắm cảnh Bukchon, ngõ văn hóa, chụp ảnh Hanbok.|Traditional Hanok houses, Bukchon viewpoints, cultural alleys, Hanbok photography.|傳統韓屋建築、北村觀景點、文化巷弄、韓服攝影。
+Phố mua sắm Myeongdong, mỹ phẩm Hàn Quốc, quầy ẩm thực đường phố, cửa hàng thời trang.|Myeongdong Shopping Street, Korean cosmetics, street food stalls, fashion boutiques.|明洞購物街、韓國美妝、街頭美食攤位、時尚精品店。
+Đài quan sát, Khóa tình yêu, Công viên Namsan, toàn cảnh thành phố về đêm.|Observation deck, Love Locks, Namsan Park, panoramic night views.|觀景台、愛情鎖、南山公園、全城夜景。
 Kéo để xem thêm. Giá tham khảo tại quán bình dân.|Drag to see more. Prices are typical for casual eateries.|拖曳查看更多。價格為一般平價餐廳的參考價。
 người|person|人
 Lẩu kimchi cay chua, ăn với cơm trắng.|Spicy-sour kimchi stew, eaten with white rice.|酸辣泡菜鍋,配白飯吃。
-Cơm trộn rau, trứng, gochujang. Bản Jeonju nổi tiếng nhất.|Rice mixed with vegetables, egg and gochujang. The Jeonju version is the most famous.|蔬菜、雞蛋與辣椒醬拌飯,以全州版本最有名。
+Cơm trộn rau, trứng, gochujang. Phổ biến tại Gwangjang và Myeongdong.|Rice mixed with vegetables, egg and gochujang. Widely served in Gwangjang and Myeongdong.|蔬菜、雞蛋與辣椒醬拌飯,在廣藏市場與明洞隨處可見。
 Thịt ba chỉ nướng, cuốn rau diếp với tỏi và ssamjang.|Grilled pork belly, wrapped in lettuce with garlic and ssamjang.|烤五花肉,用生菜包著蒜片與包飯醬吃。
 Bánh gạo sốt cay ngọt, món ăn vặt đường phố.|Rice cakes in sweet-spicy sauce, a street snack.|甜辣醬年糕,街頭小吃。
 Mì lạnh nước dùng thanh, hợp mùa hè.|Cold noodles in a light broth, perfect for summer.|清爽湯頭的冷麵,夏天最合適。
@@ -1428,17 +1416,10 @@ Một đoạn ngắn để cảm nhận nhịp sống Seoul.|A short clip to fee
 Video ngắn giới thiệu Seoul|Short video introducing Seoul|介紹首爾的短片
 Phát hoặc dừng video|Play or pause video|播放或暫停影片
 Bật hoặc tắt tiếng|Turn sound on or off|開啟或關閉聲音
-Nhận tư vấn|Get advice|獲取諮詢
-Họ và tên|Full name|姓名
-Email|Email|電子郵件
-Số điện thoại|Phone number|電話號碼
-Bạn muốn đi khi nào, mấy người?|When do you want to go, and how many people?|你想何時出發、幾個人?
-Gửi yêu cầu|Send request|送出需求
-Nhập họ tên (ít nhất 2 ký tự).|Enter your name (at least 2 characters).|請輸入姓名(至少 2 個字)。
-Email chưa đúng, ví dụ ten@gmail.com.|Invalid email, e.g. name@gmail.com.|電子郵件格式不正確,例如 name@gmail.com。
-Số điện thoại Việt Nam gồm 10 số, bắt đầu bằng 0.|A Vietnamese phone number has 10 digits and starts with 0.|越南電話號碼為 10 碼,以 0 開頭。
-Viết ít nhất 10 ký tự để tư vấn đúng nhu cầu.|Write at least 10 characters so we can advise you properly.|請至少輸入 10 個字,以便提供合適建議。
-Đã nhận yêu cầu. Chúng tôi sẽ liên hệ trong 24 giờ.|Request received. We will contact you within 24 hours.|已收到您的需求,我們將在 24 小時內聯絡您。
+Tua video|Seek video|拖曳進度條
+Trò chơi Seoul|Seoul Game|首爾小遊戲
+Khám phá Seoul qua một thử thách nhỏ thú vị. Nhấn nút bên dưới để bắt đầu chơi.|Explore Seoul through a fun mini challenge. Click the button below to start playing.|透過有趣的小挑戰探索首爾。點擊下方按鈕開始遊玩。
+Play Game|Play Game|Play Game
 © 2026 Seoul – Hành trình. Giá và quy định có thể thay đổi, hãy kiểm tra trước chuyến đi.|© 2026 Seoul – Journey. Prices and rules may change; check before you travel.|© 2026 首爾・旅程。價格與規定可能變動,出發前請再確認。
 Menu|Menu|選單
 Đóng|Close|關閉
@@ -1453,22 +1434,19 @@ Hoa anh đào nở bên đường|Cherry blossoms along a road|路邊盛開的�
 Bờ biển Haeundae mùa hè|Haeundae beach in summer|夏日的海雲台海灘
 Lá phong đỏ ở núi Seorak|Red maple leaves on Mount Seorak|雪嶽山的紅楓
 Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古村`.trim().split('\n').forEach(r => { const [v, ...x] = r.split('|'); L[v.trim()] = x.map(s => s.trim()) });
-        let lang = 'vi';
+        let lang = 'en';
         const T = s => { if (lang === 'vi') return s; const m = L[s]; return m ? m[lang === 'en' ? 0 : 1] : s };
-        const OKV = 'Đã nhận yêu cầu. Chúng tôi sẽ liên hệ trong 24 giờ.';
 
 
         /* ---------- Dữ liệu ---------- */
         const DEST = [
-            { n: 'Seoul', k: '서울', r: 'Thủ đô', g: '#1b2a5c,#c8332b', d: 'Cung điện cổ cạnh tháp kính. Metro phủ khắp nơi.', s: '3–4 đêm', p: 'Gyeongbokgung, Bukchon, Myeongdong, chợ Gwangjang, sông Hàn' },
-            { n: 'Busan', k: '부산', r: 'Duyên hải', g: '#1b2a5c,#2f7d9b', d: 'Thành phố cảng, biển Haeundae và làng Gamcheon nhiều màu.', s: '2–3 đêm', p: 'Gamcheon, Haeundae, chợ cá Jagalchi, đền Haedong Yonggungsa. KTX Seoul–Busan khoảng 2h30' },
-            { n: 'Jeju', k: '제주', r: 'Duyên hải', g: '#2f7d5b,#1b2a5c', d: 'Đảo núi lửa, đường bờ biển, vườn quýt.', s: '3 đêm', p: 'Hallasan, Seongsan Ilchulbong, thác Cheonjeyeon. Nên thuê xe. Bay Seoul–Jeju khoảng 1h10' },
-            { n: 'Gyeongju', k: '경주', r: 'Cổ đô', g: '#e3a82b,#0e1013', d: 'Cố đô Silla ngàn năm, lăng mộ xanh cỏ, đền Bulguksa.', s: '1–2 đêm', p: 'Bulguksa, Daereungwon, Donggung Palace buổi tối. Đi xe đạp rất hợp' },
-            { n: 'Seorak', k: '설악', r: 'Miền núi', g: '#c8332b,#0e1013', d: 'Vườn quốc gia đá granit, lá đỏ thu và tuyết đông.', s: '1–2 đêm', p: 'Cáp treo Gwongeumseong, đỉnh Ulsanbawi, làng Sokcho. Từ Seoul đi xe buýt khoảng 2h30' },
-            { n: 'Jeonju', k: '전주', r: 'Cổ đô', g: '#2f7d5b,#e3a82b', d: 'Làng hanok và quê hương của cơm trộn bibimbap.', s: '1 đêm', p: 'Hanok Village, chợ đêm Nambu, ngủ homestay hanok. Từ Seoul khoảng 2h bằng tàu KTX' }];
+            { n: 'Gyeongbokgung', k: '경복궁', r: 'Văn hóa', g: '#1b2a5c,#c8332b', img: 'gyeongbokgung.jpg', d: 'Cung điện hoàng gia tráng lệ. Trải nghiệm lịch sử, kiến trúc và văn hóa truyền thống Hàn Quốc.', sl: 'Tham quan', s: '1–2 giờ', p: 'Điện Geunjeongjeon, cổng Gwanghwamun, vườn thượng uyển, nghi lễ đổi gác hoàng gia.' },
+            { n: 'Làng Bukchon Hanok', k: '북촌한옥마을', r: 'Văn hóa', g: '#e3a82b,#1b2a5c', img: 'bukchon.jpg', d: 'Những ngôi nhà truyền thống Hàn Quốc hòa cùng con ngõ nhỏ duyên dáng. Nơi lý tưởng để khám phá Seoul xưa.', sl: 'Tham quan', s: '1–2 giờ', p: 'Nhà Hanok truyền thống, các điểm ngắm cảnh Bukchon, ngõ văn hóa, chụp ảnh Hanbok.' },
+            { n: 'Myeongdong', k: '명동', r: 'Mua sắm', g: '#c8332b,#1b2a5c', img: 'myeongdong.jpg', d: 'Thiên đường mua sắm của Seoul. Thỏa sức khám phá thời trang Hàn Quốc, mỹ phẩm và ẩm thực đường phố hấp dẫn.', sl: 'Tham quan', s: '2–3 giờ', p: 'Phố mua sắm Myeongdong, mỹ phẩm Hàn Quốc, quầy ẩm thực đường phố, cửa hàng thời trang.' },
+            { n: 'N Seoul Tower', k: 'N서울타워', r: 'Ngắm cảnh', g: '#2f7d5b,#1b2a5c', img: 'nseoultower.jpg', d: 'Biểu tượng nổi tiếng của Seoul. Tận hưởng tầm nhìn toàn thành phố ngoạn mục và không khí lãng mạn trên cao.', sl: 'Tham quan', s: '1–2 giờ', p: 'Đài quan sát, Khóa tình yêu, Công viên Namsan, toàn cảnh thành phố về đêm.' }];
         const FOOD = [
             ['김치찌개', 'Kimchi jjigae', 'Lẩu kimchi cay chua, ăn với cơm trắng.', '8.000–10.000₩ (≈150–185.000₫)'],
-            ['비빔밥', 'Bibimbap', 'Cơm trộn rau, trứng, gochujang. Bản Jeonju nổi tiếng nhất.', '10.000–13.000₩ (≈185–240.000₫)'],
+            ['비빔밥', 'Bibimbap', 'Cơm trộn rau, trứng, gochujang. Phổ biến tại Gwangjang và Myeongdong.', '10.000–13.000₩ (≈185–240.000₫)'],
             ['삼겹살', 'Samgyeopsal', 'Thịt ba chỉ nướng, cuốn rau diếp với tỏi và ssamjang.', '15.000–18.000₩/người (≈280–330.000₫)'],
             ['떡볶이', 'Tteokbokki', 'Bánh gạo sốt cay ngọt, món ăn vặt đường phố.', '4.000–6.000₩ (≈75–110.000₫)'],
             ['냉면', 'Naengmyeon', 'Mì lạnh nước dùng thanh, hợp mùa hè.', '10.000–12.000₩ (≈185–220.000₫)'],
@@ -1547,7 +1525,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
 
         /* ---------- Điểm đến: lưới, lọc FLIP, modal ---------- */
         const grid = $('#grid');
-        function renderDest() { grid.innerHTML = DEST.map((d, i) => `<button class="card" data-r="${d.r}" data-i="${i}" style="--g:linear-gradient(150deg,${d.g})" aria-label="${T('Xem')} ${T(d.n)}"><img src="images/${d.n.toLowerCase()}.jpg" alt="${T('Cảnh')} ${T(d.n)}" loading="lazy" onerror="this.remove()"><div><h3>${T(d.n)} <small>${d.k}</small></h3><p>${T(d.d)}</p></div></button>`).join(''); const f = $('.flt .on').dataset.f; $$('.card').forEach(c => c.style.display = (f === 'all' || c.dataset.r === f) ? '' : 'none') }
+        function renderDest() { grid.innerHTML = DEST.map((d, i) => `<button class="card" data-r="${d.r}" data-i="${i}" style="--g:linear-gradient(150deg,${d.g})" aria-label="${T('Xem')} ${T(d.n)}"><img src="images/${d.img || d.n.toLowerCase() + '.jpg'}" alt="${T('Cảnh')} ${T(d.n)}" loading="lazy" onerror="this.remove()"><div><h3>${T(d.n)} <small>${d.k}</small></h3><p>${T(d.d)}</p></div></button>`).join(''); const f = $('.flt .on').dataset.f; $$('.card').forEach(c => c.style.display = (f === 'all' || c.dataset.r === f) ? '' : 'none') }
         $$('.flt button').forEach(b => b.onclick = () => {
             $$('.flt button').forEach(x => x.classList.toggle('on', x === b));
             const cards = $$('.card'), first = cards.map(c => c.getBoundingClientRect());
@@ -1561,8 +1539,8 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         const md = $('#modal'), box = $('.mbox'); let from = null;
         grid.addEventListener('click', e => {
             const c = e.target.closest('.card'); if (!c) return; const d = DEST[c.dataset.i]; from = c;
-            $('#mt').textContent = `${T(d.n)} (${d.k})`; $('#md').textContent = T(d.d); $('#ms').textContent = T(d.s); $('#mp').textContent = T(d.p);
-            $('.mimg').style.cssText = `--g:linear-gradient(150deg,${d.g});background-image:var(--g)`;
+            $('#mt').textContent = `${T(d.n)} (${d.k})`; $('#md').textContent = T(d.d); $('#msl').textContent = T(d.sl || 'Nên ở'); $('#ms').textContent = T(d.s); $('#mp').textContent = T(d.p);
+            $('.mimg').style.cssText = `--g:linear-gradient(150deg,${d.g});background-image:url('images/${d.img || d.n.toLowerCase() + '.jpg'}'),var(--g)`;
             md.hidden = false; lenis && lenis.stop();
             const a = c.getBoundingClientRect(), b = box.getBoundingClientRect();
             gsap.fromTo(box, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, opacity: .4 }, { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, duration: RM ? .01 : .9, ease: EASE });
@@ -1577,7 +1555,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         /* ---------- Ẩm thực: carousel kéo + quán tính + tilt 3D ---------- */
         const rail = $('#rail'), car = $('#car');
         function renderFood() { rail.innerHTML = FOOD.map(f => `<article class="dish"><b>${f[0]}</b><h3>${f[1]}</h3><p>${T(f[2])}</p><span>${f[3].replace('/người', '/' + T('người'))}</span></article>`).join('') }
-        let x = 0, vx = 0, drag = false, sx = 0, px = 0; const maxX = () => Math.min(0, innerWidth - rail.scrollWidth - 40);
+        let x = 0, vx = 0, drag = false, sx = 0, px = 0; const maxX = () => Math.min(0, car.clientWidth - rail.scrollWidth);
         const clamp = v => Math.max(maxX(), Math.min(0, v));
         car.addEventListener('pointerdown', e => { drag = true; sx = px = e.clientX; car.setPointerCapture(e.pointerId); car.style.cursor = 'grabbing' });
         car.addEventListener('pointermove', e => { if (!drag) return; vx = e.clientX - px; px = e.clientX; x = clamp(x + vx) });
@@ -1585,14 +1563,32 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         gsap.ticker.add(() => { if (!drag) { x = clamp(x + vx); vx *= .94 } rail.style.transform = `translate3d(${x}px,0,0)` });
         rail.addEventListener('mousemove', e => { const c = e.target.closest('.dish'); if (!c || RM) return; const r = c.getBoundingClientRect(); const rx = (e.clientY - r.top) / r.height - .5, ry = (e.clientX - r.left) / r.width - .5; c.style.transform = `perspective(700px) rotateX(${-rx * 14}deg) rotateY(${ry * 14}deg)` }); rail.addEventListener('mouseout', e => { const c = e.target.closest('.dish'); if (c && !c.contains(e.relatedTarget)) c.style.transform = '' });
 
-        /* ---------- Form ---------- */
-        const rules = { n: v => v.trim().length >= 2 || 'Nhập họ tên (ít nhất 2 ký tự).', e: v => /^\S+@\S+\.\S+$/.test(v) || 'Email chưa đúng, ví dụ ten@gmail.com.', t: v => /^(0|\+84)\d{9}$/.test(v.replace(/\s/g, '')) || 'Số điện thoại Việt Nam gồm 10 số, bắt đầu bằng 0.', m: v => v.trim().length >= 10 || 'Viết ít nhất 10 ký tự để tư vấn đúng nhu cầu.' };
-        const chk = el => { const r = rules[el.id](el.value), w = el.parentNode; w.classList.toggle('bad', r !== true); w.classList.toggle('good', r === true); $('em', w).textContent = r === true ? '' : T(r); return r === true };
-        $$('.fl input,.fl textarea').forEach(el => el.addEventListener('input', () => chk(el)));
-        $('#fm').addEventListener('submit', e => {
-            e.preventDefault(); const ok = $$('.fl input,.fl textarea').map(chk).every(Boolean); if (!ok) return $('.bad input,.bad textarea').focus();
-            $('#ok').style.display = 'block'; requestAnimationFrame(() => $('#ok').classList.add('show')); $('#okt').textContent = T(OKV); e.target.reset(); $$('.fl').forEach(w => w.classList.remove('good'))
-        });
+        /* ---------- Mở game.html khi bấm Play Game ---------- */
+        {
+            const gm = $('#gmodal'), gf = $('#gframe');
+            const openG = () => {
+                gf.src = 'game.html';
+                gm.hidden = false;
+                lenis && lenis.stop();
+                gf.addEventListener('load', () => {
+                    try {
+                        gf.contentWindow.focus();
+                        gf.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !gm.hidden) closeG() });
+                    } catch (e) { }
+                }, { once: true });
+                $('#gx').focus();
+            };
+            const closeG = () => {
+                gm.hidden = true;
+                gf.src = 'about:blank';
+                lenis && lenis.start();
+                $('#playBtn').focus();
+            };
+            $('#playBtn').onclick = openG;
+            $('#gx').onclick = closeG;
+            gm.addEventListener('click', e => { if (e.target === gm) closeG() });
+            addEventListener('keydown', e => { if (e.key === 'Escape' && !gm.hidden) closeG() });
+        }
 
         /* ---------- Con trỏ tùy chỉnh (chỉ desktop) ---------- */
         if (matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) {
@@ -1611,34 +1607,50 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             gsap.fromTo('#vbox', { clipPath: 'inset(10% 10% 10% 10% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '#vbox', start: 'top 90%', end: 'top 30%', scrub: true } })
         }
         {
-            const v = $('#vid'), pb = $('#vp'), mt = $('#vm'); let manual = false;
+            const v = $('#vid'), pb = $('#vp'), mt = $('#vm'), sk = $('#vs'), tm = $('#vt'); let manual = false, seeking = false;
+            const ft = s => { if (!isFinite(s)) return '0:00'; const m = Math.floor(s / 60), c = Math.floor(s % 60); return `${m}:${c < 10 ? '0' : ''}${c}` };
+            const upd = () => {
+                const d = v.duration || 0, c = v.currentTime || 0;
+                if (!seeking && d > 0) sk.value = (c / d) * 100;
+                tm.textContent = `${ft(c)} / ${ft(d)}`;
+            };
             $('source', v).addEventListener('error', () => { v.remove(); $('.vctl').hidden = true });
             const sync = () => { pb.textContent = v.paused ? '▶' : '❚❚'; pb.setAttribute('aria-pressed', !v.paused) };
             v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+            v.addEventListener('loadedmetadata', upd); v.addEventListener('timeupdate', upd);
+            sk.addEventListener('pointerdown', () => { seeking = true });
+            sk.addEventListener('input', () => {
+                const d = v.duration;
+                if (isFinite(d) && d > 0) {
+                    const t = (sk.value / 100) * d;
+                    v.currentTime = t;
+                    tm.textContent = `${ft(t)} / ${ft(d)}`;
+                }
+            });
+            ['pointerup', 'pointercancel', 'change'].forEach(ev => sk.addEventListener(ev, () => { seeking = false }));
             pb.onclick = () => { if (v.paused) { manual = false; v.play().catch(() => { }) } else { manual = true; v.pause() } };
             mt.onclick = () => { v.muted = !v.muted; mt.textContent = v.muted ? '🔇' : '🔊'; mt.setAttribute('aria-pressed', !v.muted) };
             if (!RM) new IntersectionObserver(([e]) => { if (!document.contains(v)) return; if (e.isIntersecting && !manual) v.play().catch(() => { }); else v.pause() }, { threshold: .5 }).observe(v)
         }
 
         /* ---------- Chuyển ngôn ngữ ---------- */
-        const SK = '#grid,#rail,#tl,#ch,#mb,#vp,#vm,[data-n],#vh,#vf,#vd,#vp,#rk,#rv,#mt,#md,#ms,#mp,#okt,em,script,style', TN = [], TA = [];
+        const SK = '#grid,#rail,#tl,#ch,#mb,#vp,#vm,#vt,[data-n],#vh,#vf,#vd,#vp,#rk,#rv,#mt,#md,#ms,#mp,script,style', TN = [], TA = [];
+        const norm = s => s.replace(/\s+/g, ' ').trim();
         {
-            const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { if (n.nodeValue.trim() && !n.parentElement.closest(SK)) TN.push([n, n.nodeValue.trim(), n.nodeValue]) }
-            $$('[alt],[aria-label]').forEach(e => { if (e.closest('#grid')) return;['alt', 'aria-label'].forEach(a => e.hasAttribute(a) && TA.push([e, a, e.getAttribute(a)])) })
+            const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { const k = norm(n.nodeValue); if (k && !n.parentElement.closest(SK)) TN.push([n, k, n.nodeValue]) }
+            $$('[alt],[aria-label]').forEach(e => { if (e.closest('#grid')) return;['alt', 'aria-label'].forEach(a => e.hasAttribute(a) && TA.push([e, a, norm(e.getAttribute(a))])) })
         }
         function setLang(l) {
             lang = l; try { localStorage.setItem('lang', l) } catch (e) { }
             document.documentElement.lang = { vi: 'vi', en: 'en', zh: 'zh-Hant' }[l];
-            TN.forEach(([n, k, o]) => { n.nodeValue = o.replace(k, () => T(k)) }); TA.forEach(([e, a, k]) => e.setAttribute(a, T(k)));
+            TN.forEach(([n, k, o]) => { n.nodeValue = o.replace(o.trim(), () => T(k)) }); TA.forEach(([e, a, k]) => e.setAttribute(a, T(k)));
             mb.textContent = T(nav.classList.contains('open') ? 'Đóng' : 'Menu');
             document.title = T('Seoul – Tạp chí hành trình');
             renderDest(); renderFood();
-            $$('.fl input,.fl textarea').forEach(el => el.parentNode.classList.contains('bad') && chk(el));
-            if ($('#okt').textContent) $('#okt').textContent = T(OKV);
             $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l))
         }
         $$('#lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-        { let s = 'vi'; try { s = localStorage.getItem('lang') || 'vi' } catch (e) { } setLang(s); ScrollTrigger.refresh() }
+        { let s = 'en'; try { s = localStorage.getItem('lang') || 'en' } catch (e) { } setLang(s); ScrollTrigger.refresh() }
 
     </script>
 </body>
